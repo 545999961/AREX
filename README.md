@@ -4,7 +4,7 @@
   <p>AREX Team · Beijing Academy of Artificial Intelligence (BAAI)</p>
   <p>
     <a href="https://545999961.github.io/AREX/"><img src="https://img.shields.io/badge/Website-AREX--3-0F766E" alt="AREX-3 Project Website"></a>
-    <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/Models-Hugging%20Face-FFD21E?logo=huggingface&logoColor=111827" alt="Models on Hugging Face"></a>
+    <a href="https://huggingface.co/collections/BAAI/arex"><img src="https://img.shields.io/badge/Models-Hugging%20Face-FFD21E?logo=huggingface&logoColor=111827" alt="Models on Hugging Face"></a>
     <a href="#releases"><img src="https://img.shields.io/badge/Papers-arXiv-B31B1B?logo=arxiv&logoColor=white" alt="Papers on arXiv"></a>
     <a href="https://arex-research.com"><img src="https://img.shields.io/badge/App-arex--research.com-1E3A8A" alt="AREX Research App"></a>
   </p>
