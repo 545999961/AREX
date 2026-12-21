@@ -66,7 +66,8 @@ calling a model, search service, page reader, judge, or Docker.
 | `MLE_BENCH` | MLE-bench Lite | MLE prepare/run/grade |
 
 Optional endpoint variables are `SERPER_API_URL`, `SERPER_SCHOLAR_API_URL`, and
-`JINA_API_URL`. Keep real values in the local ignored `.env` or a secret manager.
+`JINA_API_URL` for deep research, and `SERPER_BASE_URL` / `JINA_BASE_URL` for
+scientific benchmarks. Keep real values in the local ignored `.env` or a secret manager.
 
 ## Data paths
 
@@ -90,7 +91,7 @@ Inspect data readiness across tracks with `python3 evaluate.py download --list`.
 | Max turns / steps | 60 turns (`max_web_searches=35`) | 120 steps (`max_passes=1`) |
 | Max completion tokens | 32,768 | 32,768 |
 | Sampling | `temperature=0.6`, `top_p=0.95`, `top_k=20`, `presence_penalty=0.3` | `temperature=0.2`, `top_p=0.95`, `presence_penalty=0.25` |
-| Execution sandbox | Network-isolated stateful Python + high-DPI PDF/crop visual `Read` | Isolated Conda bioinformatics env (Python 3.11 + R 4.3/Bioconductor + CLI tools) + `SciAgent-Skills` |
+| Execution sandbox | Stateful Python sandbox (`bwrap` OS network isolation when available, or Python socket-blocked `subprocess` fallback) + high-DPI PDF/crop visual `Read` | Isolated Conda bioinformatics env (Python 3.11 + R 4.3/Bioconductor + CLI tools) + `SciAgent-Skills` |
 | Evaluator | `HybridEvaluator` (programmatic validators on `cloning/*` & `seqqa2/*`; LLM judge on remaining 13 splits) | Binary (`0`/`1`) rubric LLM judge (`LiveJudge` + final `Full90` summary) |
 
 See [`evaluation/labbench2/README.md`](../../evaluation/labbench2/README.md) and
@@ -127,7 +128,7 @@ Pass underlying flags with repeated `--extra` arguments, for example:
 ```bash
 python3 evaluate.py HLE --n 20 \
   --extra=--hle-max-completion-tokens=32768 \
-  --extra=--disable-visit-fallback
+  --extra=--case_timeout_seconds=43200
 ```
 
 Set a unique `--save-path` for each model, mode, and task range.

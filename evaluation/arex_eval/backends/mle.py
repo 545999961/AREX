@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 
-def command(repo_root: Path, competition: str, *, prepare: bool = False, time_limit: int = 14400, dry_run: bool = False) -> tuple[list[str], dict[str, str]]:
+def command(repo_root: Path, competition: str, *, prepare: bool = False, time_limit: int = 43200, dry_run: bool = False) -> tuple[list[str], dict[str, str]]:
     scripts = repo_root / "evaluation" / "mle" / "scripts"
     script = scripts / ("prepare_data.sh" if prepare else "run_one.sh")
     if not script.is_file():

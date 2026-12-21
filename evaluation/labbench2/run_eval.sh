@@ -76,8 +76,6 @@ exec "${PYTHON_BIN}" -u "${HERE}/evaluate_labbench2.py" "${MODE}" \
   --output "${OUTPUT_DIR}" \
   --model "${MODEL_NAME}" \
   --base-url "${OPENAI_BASE_URL}" \
-  --api-key "${OPENAI_API_KEY}" \
   --judge-model "${JUDGE_MODEL}" \
   --judge-base-url "${JUDGE_BASE_URL}" \
-  --judge-api-key "${JUDGE_API_KEY}" \
   "$@"

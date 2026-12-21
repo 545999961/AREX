@@ -9,11 +9,14 @@ def _resolve_data_root(repo_root: Path, data_root: str = "") -> Path:
     explicit = data_root or os.environ.get("BMB_DATA_ROOT", "")
     if explicit:
         return Path(explicit).expanduser().resolve()
-    local_dir = repo_root / "evaluation" / "biomystery" / "data"
-    if local_dir.is_dir():
-        return local_dir.resolve()
     shared_base = Path(os.environ.get("AREX_DATA_ROOT") or (repo_root / "data" / "files")).expanduser().resolve()
-    return shared_base / "BioMysteryBench"
+    shared_dir = shared_base / "BioMysteryBench"
+    local_dir = (repo_root / "evaluation" / "biomystery" / "data").resolve()
+    if (shared_dir / "biomysterybench_full90.csv").is_file():
+        return shared_dir
+    if (local_dir / "biomysterybench_full90.csv").is_file():
+        return local_dir
+    return shared_dir
 
 
 def command(
@@ -59,14 +62,22 @@ def command(
     if not dry_run and mode != "check-tools" and not resolved_model:
         raise ValueError("Specify --model (or set AREX_MODEL_NAME / MODEL_NAME)")
 
+    for value in extra or []:
+        if "api_key" in value.lower() or "api-key" in value.lower():
+            raise ValueError("Pass keys through --api-key-env/--judge-api-key-env, not --extra")
+
     # Propagate API keys through private subprocess environment only (never via CLI args).
     if api_key_env and env.get(api_key_env):
         env["OPENAI_API_KEY"] = env[api_key_env]
+        if api_key_env != "OPENAI_API_KEY":
+            env.pop(api_key_env, None)
     elif not env.get("OPENAI_API_KEY"):
         env["OPENAI_API_KEY"] = "EMPTY"
 
     if judge_api_key_env and env.get(judge_api_key_env):
         env["JUDGE_API_KEY"] = env[judge_api_key_env]
+        if judge_api_key_env != "JUDGE_API_KEY":
+            env.pop(judge_api_key_env, None)
 
     env["BMB_DATA_ROOT"] = str(_resolve_data_root(repo_root, data_root))
     if agent_env_prefix:

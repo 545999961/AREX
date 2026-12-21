@@ -43,18 +43,18 @@ labbench2/
 ### 2.1 Python 依赖（推荐 Python 3.11+）
 
 ```bash
-cd labbench2
+cd evaluation/labbench2
 pip install -r requirements.txt
 ```
 
 ### 2.2 系统级可选与专项依赖
 
-1. **Go 1.21+（用于 `cloning/*` 组合的 PCR 模拟器编译）**：
+1. **Go 1.25+（用于非 `linux/amd64` 架构下 `cloning/*` 组合的 PCR 模拟器编译）**：
    - 仓库内已附带 Linux `x86_64` 预编译二进制（`evaluation/harness/src/labbench2/cloning/_go/bin/primers-linux-amd64`）。
-   - 若在 macOS、`arm64` 或其他架构运行 `cloning/*` 题目，请安装 Go 1.21+（如 `sudo apt install golang-go` 或 `brew install go`），`prefetch_dataset.py` 或首次评测时会自动从 `primers.go` 本地编译对应架构二进制。
+   - 若在 macOS、`arm64` 或其他架构运行 `cloning/*` 题目，请安装 Go 1.25+（或支持自动拉取 `go.mod` 工具链的 Go 版本），`prefetch_dataset.py` 或首次评测时会自动从 `primers.go` 本地编译对应架构二进制。
 2. **`bubblewrap`（可选，用于强化 Linux 下 `python_execute` 沙盒隔离）**：
    - Ubuntu / Debian 可执行 `sudo apt install bubblewrap`。
-   - 默认 `LABBENCH_TOOL_SANDBOX_BACKEND=auto` 会自动探测 `bwrap` 是否可用；若宿主机未安装 `bwrap` 或在受限 Docker 容器内无法创建 user namespace，会自动回退至断网与环境变量脱敏的 `subprocess` 模式。
+   - 默认 `LABBENCH_TOOL_SANDBOX_BACKEND=auto` 会自动探测 `bwrap` 是否可用；若宿主机未安装 `bwrap` 或在受限 Docker 容器内无法创建 user namespace，会自动回退至拦截 Python socket 且脱敏环境变量的 `subprocess` 模式。
 
 ## 3. 数据集下载与附件缓存
 
@@ -72,7 +72,7 @@ python3 prefetch_dataset.py --panel dev31 --workers 8
 
 ## 4. 服务与 API 密钥配置
 
-可在上级目录或本目录创建 `.env`（参考 `../.env.example`），或直接通过环境变量传入：
+可在仓库根目录或本目录创建 `.env`（参考 `../../scripts/configs/model.env.example`），或直接通过环境变量传入：
 
 | 环境变量 | 说明 |
 |---|---|

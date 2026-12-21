@@ -9,7 +9,7 @@ This directory contains the standalone, model-agnostic multimodal and tool-augme
   - `web_search`: **Serper Google Search API** (`https://google.serper.dev/search`, `SERPER_API_KEY`) with benchmark-leakage filtering.
   - `browse_url`: **Jina Reader API** (`https://r.jina.ai/<url>`, `JINA_API_KEY`) for standard web pages; direct binary/REST download into the task's isolated `downloads/` workspace for PDFs, figures, supplementary spreadsheets/archives (`.xlsx`/`.zip`), sequence/structure files (`.fasta`/`.gb`/`.pdb`), and public biomedical APIs (NCBI E-utilities, Europe PMC, UniProt, Ensembl, ClinicalTrials.gov v2, bioRxiv), automatically attaching downloaded figures as multimodal visual frames.
   - `Read`: Reads task attachments, downloaded files, and Python-cropped sub-panel images (e.g., `crop.png`), and renders PDF pages at configurable high DPI (e.g., `page=N, dpi=220`) as visual observations.
-  - `python_execute`: Per-task stateful, network-isolated Python sandbox (`auto` prefers `bubblewrap` namespace isolation when available and falls back seamlessly to network-blocked `subprocess` isolation with all API keys stripped).
+  - `python_execute`: Per-task stateful Python sandbox (`auto` prefers `bubblewrap` OS network-namespace isolation when available and falls back to Python socket-blocked `subprocess` isolation with all API keys stripped).
 - **Official `HybridEvaluator`**:
   - `cloning/*` and `seqqa2/*` (6 splits): Deterministic programmatic validators (including a Go-compiled high-throughput PCR amplification and Gibson / GoldenGate / restriction-assembly simulator, plus Primer3 / Biopython sequence validators) requiring no external LLM judge.
   - Remaining 13 literature, patent, clinical-trial, database, and multimodal figure/table splits: Structured semantic / exact-match / recall grading via an independently configured `JUDGE_MODEL` / `JUDGE_BASE_URL` / `JUDGE_API_KEY`.
@@ -50,12 +50,12 @@ pip install -r evaluation/labbench2/requirements.txt
 
 ### 2.2 Optional system tools
 
-1. **Go 1.21+ (for compiling the `cloning/*` PCR simulator on non-`linux/amd64` hosts)**:
+1. **Go 1.25+ (for compiling the `cloning/*` PCR simulator on non-`linux/amd64` hosts)**:
    - A prebuilt `linux-amd64` binary is bundled at `evaluation/harness/src/labbench2/cloning/_go/bin/primers-linux-amd64`.
-   - On macOS or `arm64`, install Go 1.21+ (`apt install golang-go` / `brew install go`); `prefetch_dataset.py` or the first evaluation run compiles `primers.go` automatically.
+   - On macOS or `arm64`, install Go 1.25+ (or a Go toolchain supporting automatic `go.mod` toolchain upgrades); `prefetch_dataset.py` or the first evaluation run compiles `primers.go` automatically.
 2. **`bubblewrap` (optional Linux namespace sandbox for `python_execute`)**:
    - Install via `apt install bubblewrap` on Ubuntu/Debian.
-   - `LABBENCH_TOOL_SANDBOX_BACKEND=auto` probes `bwrap` automatically and falls back cleanly to network-blocked, secret-stripped `subprocess` execution inside unprivileged containers.
+   - `LABBENCH_TOOL_SANDBOX_BACKEND=auto` probes `bwrap` automatically and falls back cleanly to Python socket-blocked, secret-stripped `subprocess` execution inside unprivileged containers.
 
 ## 3. Dataset and attachment prefetching
 

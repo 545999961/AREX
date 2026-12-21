@@ -13,13 +13,13 @@
 
 AREX 是北京智源人工智能研究院研发的自进化长程智能体系列，致力于让模型在测试时通过验证中间结果、反思反馈并多轮迭代改进答案。历经 **AREX**、**AREX-2** 与 **AREX-3** 三代演进，该范式已从多约束深度网络研究拓展至可验证的算法编程与机器学习工程，并进一步延伸至开放式科学研究场景。
 
-本仓库提供 AREX 系列论文涉及的全部八项评测基准的统一配置、可复现评测代码与项目主页（`assets/site/`）：`LABBench2`、`BioMysteryBench`、`BrowseComp`、`HLE`、`GAIA`、`DeepSearch-QA`、`Frontier-CS` 与 `MLE-bench Lite`。
+本仓库提供 AREX-3 评测涉及的全部八项基准的统一配置、可复现评测代码与项目主页（`assets/site/`）：`LABBench2`、`BioMysteryBench`、`BrowseComp`、`HLE`、`GAIA`、`DeepSearch-QA`、`Frontier-CS` 与 `MLE-bench Lite`。
 
 ## 版本发布
 
 | 模型版本 | 发布时间 | 参数规模 | 核心方向 | 论文 | 模型权重 | 项目主页 |
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: |
-| **AREX-3** | 2026.12 | 27B | 面向开放式科学研究的内生自验证 | *即将发布* | <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/HF-AREX--3-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-3 Hugging Face" height="20"></a> | [Website](https://545999961.github.io/AREX/) |
+| **AREX-3** | 2026.12 | 27B | 面向开放式科学研究的内生自验证 | *即将发布* | *即将发布* | [Website](https://545999961.github.io/AREX/) |
 | **AREX-2** | 2026.09 | 27B | 面向算法编程、MLE 与深度研究的长程反思 | <a href="https://arxiv.org/abs/2609.38288"><img src="https://img.shields.io/badge/arXiv-2609.38288-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2609.38288" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex-2"><img src="https://img.shields.io/badge/HF-AREX--2-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-2 Hugging Face" height="20"></a> | [Website](https://545999961.github.io/AREX/arex-2/) |
 | **AREX** | 2026.07 | 122B-A10B / 4B | 面向多约束深度研究的递归自进化 | <a href="https://arxiv.org/abs/2607.21461"><img src="https://img.shields.io/badge/arXiv-2607.21461-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2607.21461" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex"><img src="https://img.shields.io/badge/HF-AREX-FFD21E?logo=huggingface&logoColor=111827" alt="AREX Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/arex-model/) |
 
@@ -93,7 +93,7 @@ cp scripts/configs/model.env.example .env
 set -a; source .env; set +a
 ```
 
-所有命令均支持 `--dry-run` 离线查看展开后的完整执行计划；API 密钥通过私有环境变量传递，并在 `python_execute` 代码沙盒中自动剥离。
+所有数据准备（`download`）与评测命令均支持 `--dry-run` 离线查看展开后的完整执行计划；API 密钥通过私有环境变量传递，并在 `python_execute` 代码沙盒中自动剥离。
 
 ## 运行评测
 
@@ -142,10 +142,10 @@ python3 evaluate.py BrowseComp --n 10 \
 python3 evaluate.py download algorithmic
 python3 evaluate.py algorithmic 1 path/to/solution.cpp --backend docker
 
-# MLE-bench Lite（容器内智能体运行 + 宿主机评分）
+# MLE-bench Lite（12 小时容器内智能体运行 + 宿主机评分；论文汇报 3 个随机种子的平均 Any Medal 率）
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification --prepare
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification
-MLE_BENCH=$HOME/mle-bench bash scripts/mle/grade.sh runs/<run-dir> leaf-classification
+MLE_BENCH=$HOME/mle-bench bash scripts/mle/grade.sh evaluation/mle/runs/<run-dir> leaf-classification
 ```
 
 ## 引用

@@ -41,6 +41,33 @@ def nonnegative(value: str) -> int:
     return number
 
 
+def at_least_two(value: str) -> int:
+    number = int(value)
+    if number < 2:
+        raise argparse.ArgumentTypeError("must be at least 2")
+    return number
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
 def _run(args: list[str], env: dict[str, str], dry_run: bool) -> int:
     print("$", " ".join(_quote(x) for x in args))
     if dry_run:
@@ -130,9 +157,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--shuffle", action="store_true", help="use the legacy benchmark sampling order")
     for role in ("judge", "summary"):
-        p.add_argument(f"--{role}-model", default=os.environ.get(f"AREX_{role.upper()}_MODEL", ""))
-        p.add_argument(f"--{role}-base-url", default=os.environ.get(f"AREX_{role.upper()}_BASE_URL", ""))
-        default_key_env = ""
+        fallback_model = os.environ.get("JUDGE_MODEL", "") if role == "judge" else ""
+        fallback_url = os.environ.get("JUDGE_BASE_URL", "") if role == "judge" else ""
+        p.add_argument(f"--{role}-model", default=os.environ.get(f"AREX_{role.upper()}_MODEL", fallback_model))
+        p.add_argument(f"--{role}-base-url", default=os.environ.get(f"AREX_{role.upper()}_BASE_URL", fallback_url))
+        default_key_env = "JUDGE_API_KEY" if (role == "judge" and os.environ.get("JUDGE_API_KEY")) else ""
         p.add_argument(
             f"--{role}-api-key-env",
             default=os.environ.get(f"AREX_{role.upper()}_API_KEY_ENV", default_key_env),
@@ -165,11 +194,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--save-path", "--output", dest="save_path", default="", help="default: runs/labbench2/<panel>")
     p.add_argument("--cache-dir", default="")
     p.add_argument("--dataset", default="")
-    p.add_argument("--parallel", type=positive, default=int(os.environ.get("PARALLEL", "8")))
-    p.add_argument("--max-turns", type=positive, default=int(os.environ.get("LABBENCH_TOOL_MAX_TURNS", "60")))
-    p.add_argument("--max-web-searches", type=positive, default=int(os.environ.get("LABBENCH_MAX_WEB_SEARCHES", "35")))
-    p.add_argument("--max-tokens", type=positive, default=int(os.environ.get("LABBENCH_MAX_TOKENS", "32768")))
-    p.add_argument("--temperature", type=float, default=float(os.environ.get("LABBENCH_TEMPERATURE", "0.6")))
+    p.add_argument("--parallel", type=positive, default=_env_int("PARALLEL", 8))
+    p.add_argument("--max-turns", type=at_least_two, default=_env_int("LABBENCH_TOOL_MAX_TURNS", 60))
+    p.add_argument("--max-web-searches", type=nonnegative, default=_env_int("LABBENCH_MAX_WEB_SEARCHES", 35))
+    p.add_argument("--max-tokens", type=positive, default=_env_int("LABBENCH_MAX_TOKENS", 32768))
+    p.add_argument("--temperature", type=float, default=_env_float("LABBENCH_TEMPERATURE", 0.6))
     p.add_argument("--judge-model", default="")
     p.add_argument("--judge-base-url", default="")
     p.add_argument("--judge-api-key-env", default=os.environ.get("AREX_JUDGE_API_KEY_ENV", "JUDGE_API_KEY"))
@@ -191,7 +220,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["all", "infer", "easy", "hard", "judge", "check-tools"],
         help="execution mode: all (default), infer, easy, hard, judge, or check-tools",
     )
-    p.add_argument("--suite", default=os.environ.get("BMB_SUITE", "full90"))
+    p.add_argument("--suite", choices=["full90", "available85"], default=os.environ.get("BMB_SUITE", "full90"))
     p.add_argument("--model", "--model-name", dest="model", default="")
     p.add_argument("--api-key-env", default=os.environ.get("AREX_API_KEY_ENV", "MODEL_API_KEY"))
     p.add_argument("--base-url", default="")
@@ -199,14 +228,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data-root", default="")
     p.add_argument("--agent-env-prefix", default="")
     p.add_argument("--skills-dir", default="")
-    p.add_argument("--num-workers", type=positive, default=int(os.environ.get("NUM_WORKERS", "12")))
-    p.add_argument("--max-steps", type=positive, default=int(os.environ.get("MAX_STEPS", "120")))
-    p.add_argument("--max-completion-tokens", type=positive, default=int(os.environ.get("MAX_COMPLETION_TOKENS", "32768")))
-    p.add_argument("--temperature", type=float, default=float(os.environ.get("TEMPERATURE", "0.2")))
+    p.add_argument("--num-workers", type=positive, default=_env_int("NUM_WORKERS", 12))
+    p.add_argument("--max-steps", type=positive, default=_env_int("MAX_STEPS", 120))
+    p.add_argument("--max-completion-tokens", type=positive, default=_env_int("MAX_COMPLETION_TOKENS", 32768))
+    p.add_argument("--temperature", type=float, default=_env_float("TEMPERATURE", 0.2))
     p.add_argument("--judge-model", default="")
     p.add_argument("--judge-base-url", default="")
     p.add_argument("--judge-api-key-env", default=os.environ.get("AREX_JUDGE_API_KEY_ENV", "JUDGE_API_KEY"))
-    p.add_argument("--judge-workers", type=positive, default=int(os.environ.get("JUDGE_WORKERS", "4")))
+    p.add_argument("--judge-workers", type=positive, default=_env_int("JUDGE_WORKERS", 4))
     p.add_argument("--skip-tool-preflight", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--extra", action="append", default=[], help="pass an extra flag to evaluate_biomystery.py")
@@ -221,7 +250,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("mle", help="MLE-bench Lite one-competition runner")
     p.add_argument("competition", help="competition id, e.g. leaf-classification")
     p.add_argument("--prepare", action="store_true")
-    p.add_argument("--time-limit", type=int, default=14400)
+    p.add_argument("--time-limit", type=int, default=43200, help="per-competition budget in seconds (default: 43200 = 12h)")
     p.add_argument("--dry-run", action="store_true")
     return parser
 

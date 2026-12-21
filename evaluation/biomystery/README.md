@@ -4,7 +4,7 @@
 
 This directory contains the standalone, model-agnostic single-run evaluation suite for **BioMysteryBench** (**90 tasks**: **73 Easy + 17 Hard**).
 
-- **Model-agnostic**: Works with any OpenAI-compatible `Chat Completions` endpoint supporting `tool_calls` (SGLang, vLLM, OpenAI API, etc.), with zero hardcoded model IDs or private paths.
+- **Model-agnostic**: Works with any OpenAI-compatible `Chat Completions` endpoint supporting `/models` listing and `tool_calls` (SGLang, vLLM, OpenAI API, etc.), with zero hardcoded model IDs or private paths.
 - **Single-run protocol**: Runs one trajectory per task (`max_passes=1`, `max_steps=120`, `max_completion_tokens=32768`). `Easy` and `Hard` splits execute concurrently in a bounded shared worker pool, with incremental `LiveJudge` monitoring and final summary reporting.
 - **Standard web & bioinformatics toolchain**:
   - `web_search`: **Serper Google Search API** (`https://google.serper.dev/search`)

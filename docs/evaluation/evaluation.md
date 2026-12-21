@@ -46,14 +46,15 @@ python3 evaluate.py BrowseComp --n 1 --dry-run
 ## Deep research datasets
 
 Every case writes a `result.json`. Read `status`, `official_scorer`,
-`judge_raw`, and error fields before aggregating `score_result.score`.
+`judge_raw`, and error fields before aggregating `score_result.score` (or
+`score_result.metrics.f1_score` × 100 for DeepSearch-QA F1).
 Missing credentials or missing data are configuration errors and should not be
 counted as model failures.
 
 | Dataset | Input and scorer |
 | --- | --- |
-| BrowseComp | Encrypted CSV; BrowseComp official judge |
-| DeepSearch-QA | CSV; official Gemini-autorater style scorer (`F1` reported in papers) |
+| BrowseComp | Encrypted CSV; BrowseComp official judge (`score_result.score`, %) |
+| DeepSearch-QA | CSV; official Gemini-autorater style scorer (`score_result.metrics.f1_score` on 0–1 scale, reported as % F1 in papers) |
 | HLE | Text-only HLE JSONL; HLE judge, with `metrics.full_credit` |
 | GAIA-2023-validation-text-103 | Text-only GAIA JSONL; WebAgent-style text judge |
 
@@ -85,7 +86,7 @@ Prepare and run one competition, then use the host grader:
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification --prepare
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification
 MLE_BENCH=$HOME/mle-bench \
-  bash scripts/mle/grade.sh runs/<run-dir> leaf-classification
+  bash scripts/mle/grade.sh evaluation/mle/runs/<run-dir> leaf-classification
 ```
 
 Use `score`, `valid_submission`, and medal/threshold fields from
@@ -96,6 +97,5 @@ Use `score`, `valid_submission`, and medal/threshold fields from
 Record the Git commit, model, base URL, task range/panel, evaluator mode, and
 data checksum beside each result root. Deep-research runs write
 `run_metadata.json`, LABBench2 writes `DELIVERY_PLAN.json` and
-`RESULT_VALIDATION.json`, and BioMysteryBench writes `protocol.json` and split
-manifests. Never record API key values. Upstream commits and licenses are
+`RESULT_VALIDATION.json`, and BioMysteryBench writes `protocol.json` and split manifests. Never record API key values. Component provenance and licenses are
 listed in `SNAPSHOT.txt` and `THIRD_PARTY_NOTICES.md`.

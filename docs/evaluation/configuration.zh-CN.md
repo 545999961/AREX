@@ -86,7 +86,7 @@ python3 evaluate.py biomystery [all|infer|easy|hard|judge|check-tools]
 | 最大交互轮数 / 步数 | 60 轮（`max_web_searches=35`） | 120 步（`max_passes=1`） |
 | 单步最大生成 token | 32,768 | 32,768 |
 | 采样参数 | `temperature=0.6`, `top_p=0.95`, `top_k=20`, `presence_penalty=0.3` | `temperature=0.2`, `top_p=0.95`, `presence_penalty=0.25` |
-| 代码与视觉工具环境 | 断网隔离有状态 Python 沙盒 + 高清 PDF 渲染与局部裁切视觉回传 `Read` | 独立生信 Conda 环境（Python 3.11 + R 4.3/Bioconductor + 生信 CLI 工具）+ `SciAgent-Skills` |
+| 代码与视觉工具环境 | 有状态 Python 沙盒（优先使用 `bwrap` 操作系统级网络隔离，无 `bwrap` 时回退至拦截 Python socket 且剥离密钥的 `subprocess` 模式）+ 高清 PDF 渲染与局部裁切视觉回传 `Read` | 独立生信 Conda 环境（Python 3.11 + R 4.3/Bioconductor + 生信 CLI 工具）+ `SciAgent-Skills` |
 | 判分方式 | `HybridEvaluator`（`cloning/*` 与 `seqqa2/*` 共 6 组合使用确定性程序化验证器，其余 13 组合使用外部 LLM Judge） | 二元（`0`/`1`）Rubric LLM Judge（实时 `LiveJudge` + 终态 `Full90` 汇总） |
 
 详细独立安装、预检与重评方法见 [`evaluation/labbench2/README.zh-CN.md`](../../evaluation/labbench2/README.zh-CN.md) 与 [`evaluation/biomystery/README.zh-CN.md`](../../evaluation/biomystery/README.zh-CN.md)。

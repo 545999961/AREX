@@ -1,5 +1,5 @@
-/* AREX-3 interactive behaviors: hero typing headline, 4-slide vector figure carousel,
-   endogenous self-verification mode inspector & loop animation, benchmark table tabs, and series switcher. */
+/* AREX-3 interactive behaviors: hero typing headline, accessible figure tabs,
+   verification loop & worked-case notebook tabs, benchmark table tabs, and scroll-spy. */
 (() => {
   'use strict';
 
@@ -10,6 +10,33 @@
     .filter(Boolean);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Reusable WAI-ARIA tablist controller with Left/Right/Home/End keyboard navigation
+  const bindTablist = (tabs, onActivate) => {
+    const select = (nextTab, moveFocus = false) => {
+      tabs.forEach(tab => {
+        const active = tab === nextTab;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      if (moveFocus) nextTab.focus();
+      onActivate(nextTab);
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', event => {
+        let nextIndex = null;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        select(tabs[nextIndex], true);
+      });
+    });
+  };
+
   // 1. Hero typing headline
   const target = document.getElementById('typed-phrase');
   if (target) {
@@ -17,7 +44,7 @@
     const phrases = [
       'Advancing Long-Horizon Agents\nfor Scientific Research.',
       'Endogenous self-verification\nwithout test-time feedback.',
-      'Frontier scientific reasoning\nwith 27B parameters.',
+      'Frontier scientific investigation\nwith 27B parameters.',
     ];
     let phraseIndex = 0;
     let characterIndex = phrases[0].length;
@@ -47,7 +74,7 @@
       let delay = deleting ? 20 : 52;
       if (!deleting && characterIndex === phrase.length) {
         deleting = true;
-        delay = 3600;
+        delay = 3800;
       } else if (deleting && characterIndex === 0) {
         deleting = false;
         phraseIndex = (phraseIndex + 1) % phrases.length;
@@ -62,7 +89,7 @@
       phraseIndex = 0;
       characterIndex = phrases[0].length;
       deleting = true;
-      if (!reducedMotion.matches) typingTimer = setTimeout(typeNext, 3600);
+      if (!reducedMotion.matches) typingTimer = setTimeout(typeNext, 3800);
     };
 
     new IntersectionObserver(entries => {
@@ -72,137 +99,47 @@
     resetTitle();
   }
 
-  // 2. Results figure carousel
+  // 2. Experimental figures tab switcher (reader-controlled, natural figure aspect ratios)
   const results = document.getElementById('results');
   if (results) {
     const viewport = results.querySelector('.results-viewport');
     const slides = [...results.querySelectorAll('[data-result-slide]')];
     const captions = [...results.querySelectorAll('[data-result-caption]')];
     const selectors = [...results.querySelectorAll('[data-result-index]')];
-    const playback = results.querySelector('.results-playback');
-    let activeIndex = 0;
-    let timer = 0;
-    let visible = false;
-    let hovered = false;
-    let focusPaused = false;
-    let rotating = !reducedMotion.matches;
 
-    const showSlide = index => {
-      activeIndex = index;
+    results.dataset.activeResult = '0';
+    bindTablist(selectors, activeTab => {
+      const index = Number(activeTab.dataset.resultIndex || 0);
       results.dataset.activeResult = String(index);
       slides.forEach((slide, i) => {
         const active = i === index;
         slide.classList.toggle('is-active', active);
-        slide.setAttribute('aria-hidden', String(!active));
-        slide.inert = !active;
-        captions[i].classList.toggle('is-active', active);
-        captions[i].setAttribute('aria-hidden', String(!active));
-        selectors[i].setAttribute('aria-pressed', String(active));
+        slide.hidden = !active;
       });
-      viewport.scrollLeft = 0;
-    };
-
-    const schedule = () => {
-      clearTimeout(timer);
-      playback.classList.toggle('is-paused', !rotating);
-      const label = rotating ? 'Pause automatic figure rotation' : 'Start automatic figure rotation';
-      playback.setAttribute('aria-label', label);
-      playback.title = label;
-      if (!rotating || !visible || hovered || focusPaused || document.hidden) return;
-      timer = setTimeout(() => {
-        const next = (activeIndex + 1) % slides.length;
-        const imgs = [...slides[next].querySelectorAll('img')];
-        if (imgs.every(img => img.complete && img.naturalWidth)) showSlide(next);
-        schedule();
-      }, 4800);
-    };
-
-    const selectSlide = index => {
-      rotating = false;
-      showSlide(index);
-      schedule();
-    };
-
-    selectors.forEach((btn, index) => {
-      btn.addEventListener('click', () => selectSlide(index));
-      btn.addEventListener('keydown', event => {
-        const dir = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-        if (!dir) return;
-        event.preventDefault();
-        const next = (index + dir + slides.length) % slides.length;
-        selectors[next].focus();
-        selectSlide(next);
+      captions.forEach((caption, i) => {
+        const active = i === index;
+        caption.classList.toggle('is-active', active);
+        caption.hidden = !active;
       });
+      if (viewport) viewport.scrollLeft = 0;
     });
-
-    playback.addEventListener('click', () => {
-      rotating = !rotating;
-      if (rotating) focusPaused = false;
-      schedule();
-    });
-    results.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'touch') return;
-      hovered = true;
-      schedule();
-    });
-    results.addEventListener('pointerleave', () => {
-      hovered = false;
-      schedule();
-    });
-    viewport.addEventListener('pointerdown', () => {
-      rotating = false;
-      schedule();
-    });
-    results.addEventListener('focusin', () => {
-      focusPaused = true;
-      schedule();
-    });
-    results.addEventListener('focusout', () =>
-      setTimeout(() => {
-        if (!results.contains(document.activeElement)) focusPaused = false;
-        schedule();
-      }, 0)
-    );
-    document.addEventListener('visibilitychange', schedule);
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) rotating = false;
-      schedule();
-    });
-    new IntersectionObserver(
-      entries => {
-        visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.25;
-        schedule();
-      },
-      { threshold: [0, 0.25] }
-    ).observe(viewport);
-    results.querySelector('.results-controls').hidden = false;
-    schedule();
   }
 
-  // 3. Endogenous Self-Verification loop animation & 3-mode trace switcher
-  const loopNodes = [...document.querySelectorAll('[data-loop-step]')];
-  const modeButtons = [...document.querySelectorAll('[data-verify-mode]')];
-  const traceBodies = [...document.querySelectorAll('[data-trace-panel]')];
-  const traceEnvBadge = document.getElementById('trace-env-label');
-  const envLabels = {
-    insilico: 'python_execute · R / Bioconductor + Go PCR',
-    visual: 'python_execute + Read(dpi=220) · Multimodal',
-    multisource: 'web_search + browse_url · NCBI / UniProt / Patents',
-  };
-
-  modeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.verifyMode;
-      modeButtons.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
-      traceBodies.forEach(panel => {
-        panel.classList.toggle('is-active', panel.dataset.tracePanel === mode);
+  // 3. Endogenous Self-Verification loop animation & worked-case notebook tabs
+  const modeTabs = [...document.querySelectorAll('[data-verify-mode]')];
+  const tracePanels = [...document.querySelectorAll('[data-trace-panel]')];
+  if (modeTabs.length) {
+    bindTablist(modeTabs, activeTab => {
+      const mode = activeTab.dataset.verifyMode;
+      tracePanels.forEach(panel => {
+        const active = panel.dataset.tracePanel === mode;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
       });
-      if (traceEnvBadge && envLabels[mode]) {
-        traceEnvBadge.textContent = envLabels[mode];
-      }
     });
-  });
+  }
 
+  const loopNodes = [...document.querySelectorAll('[data-loop-step]')];
   if (loopNodes.length) {
     let stepIndex = 0;
     let loopTimer = 0;
@@ -211,12 +148,12 @@
     const tickLoop = () => {
       clearTimeout(loopTimer);
       if (reducedMotion.matches || !loopVisible || document.hidden) {
-        loopNodes.forEach(n => n.classList.remove('is-active'));
+        loopNodes.forEach(node => node.classList.remove('is-active'));
         return;
       }
-      loopNodes.forEach((n, i) => n.classList.toggle('is-active', i === stepIndex));
+      loopNodes.forEach((node, i) => node.classList.toggle('is-active', i === stepIndex));
       stepIndex = (stepIndex + 1) % loopNodes.length;
-      loopTimer = setTimeout(tickLoop, 1150);
+      loopTimer = setTimeout(tickLoop, 1250);
     };
 
     const loopSvg = document.querySelector('.idea-loop');
@@ -233,65 +170,45 @@
     reducedMotion.addEventListener('change', tickLoop);
   }
 
-  // 4. Interactive Benchmark Comparison Table Tabs
+  // 4. Detailed Benchmark Comparison Table Tabs
   const tableTabs = [...document.querySelectorAll('[data-table-tab]')];
   const tablePanels = [...document.querySelectorAll('[data-table-panel]')];
   const tableFootnote = document.getElementById('table-footnote');
   const footnotes = {
     science:
-      'Scientific research benchmarks. Model size denotes total parameters. BioMysteryBench reports accuracy (%) on Easy (73), Hard (17), and All (90) tasks under single-run evaluation.',
+      'Scientific research accuracy (%). LABBench2 covers 2,540 instances across 19 splits (1,912 unique question IDs; up to 60 turns). BioMysteryBench covers 90 tasks (73 human-solvable Easy, 17 human-hard Hard; up to 120 steps). † Vals.ai BioMysteryBench leaderboard; ‡ BigBang report; unmarked rows are evaluated in our matched environments.',
     deep:
-      'Deep research benchmarks. DeepSearchQA reports F1; BrowseComp, HLE (text-only with tools unless marked * for full set), and GAIA report accuracy (%).',
+      'Deep research results. DeepSearchQA reports F1 (%); BrowseComp, HLE, and GAIA report accuracy (%). On HLE, * marks the full multimodal set and unmarked scores use the text-only subset with tools. † marks third-party sources documented in the paper appendix.',
     coding:
-      'Algorithmic programming and machine learning engineering. Frontier-CS reports mean graded score across 188 tasks; MLE-Lite reports Any Medal rate (%) across 22 competitions.',
+      'Engineering results. Frontier-CS reports mean graded score across the 188-task Agent Track; MLE-Lite reports Any Medal rate (%) across 22 competitions (mean over 3 seeds for AREX-3 and AREX-2). ⋄ marks our baseline runs; † marks third-party MLE-Lite results evaluated under different agent frameworks or iteration budgets.',
   };
 
-  tableTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const key = tab.dataset.tableTab;
-      tableTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-      tablePanels.forEach(p => p.classList.toggle('is-active', p.dataset.tablePanel === key));
+  if (tableTabs.length) {
+    bindTablist(tableTabs, activeTab => {
+      const key = activeTab.dataset.tableTab;
+      tablePanels.forEach(panel => {
+        const active = panel.dataset.tablePanel === key;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
       if (tableFootnote && footnotes[key]) tableFootnote.textContent = footnotes[key];
     });
-  });
+  }
 
-  // 5. AREX Series Evolution Preview Switcher
-  const seriesCards = [...document.querySelectorAll('[data-series-fig]')];
-  const seriesImg = document.getElementById('series-preview-img');
-  const seriesTitle = document.getElementById('series-preview-title');
-  const seriesSub = document.getElementById('series-preview-sub');
-
-  seriesCards.forEach(card => {
-    const activate = () => {
-      seriesCards.forEach(c => c.classList.toggle('is-active', c === card));
-      if (seriesImg) {
-        seriesImg.src = card.dataset.seriesFig;
-        seriesImg.alt = card.dataset.seriesTitle;
-      }
-      if (seriesTitle) seriesTitle.textContent = card.dataset.seriesTitle;
-      if (seriesSub) seriesSub.textContent = card.dataset.seriesSub;
-    };
-    card.addEventListener('click', event => {
-      if (event.target.closest('a')) return;
-      activate();
-    });
-    card.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        if (event.target.closest('a')) return;
-        event.preventDefault();
-        activate();
-      }
-    });
-  });
-
-  // 6. Scroll-spy navigation highlight
+  // 5. Scroll-spy navigation highlight (including near-bottom detection)
   let scrollFrame = 0;
   const updateActiveSection = () => {
     scrollFrame = 0;
-    const threshold = (header ? header.offsetHeight : 64) + 36;
+    const threshold = (header ? header.offsetHeight : 62) + 40;
     let current = sections[0];
     for (const sec of sections) {
       if (sec.getBoundingClientRect().top <= threshold) current = sec;
+    }
+    if (
+      sections.length &&
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+    ) {
+      current = sections[sections.length - 1];
     }
     navLinks.forEach(link => {
       if (current && link.getAttribute('href') === `#${current.id}`) {
@@ -302,13 +219,10 @@
     });
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateActiveSection);
-    },
-    { passive: true }
-  );
-  window.addEventListener('load', updateActiveSection);
+  const requestSectionUpdate = () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateActiveSection);
+  };
+  addEventListener('scroll', requestSectionUpdate, { passive: true });
+  addEventListener('resize', requestSectionUpdate);
   updateActiveSection();
 })();

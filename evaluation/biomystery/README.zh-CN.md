@@ -40,7 +40,7 @@ biomystery/
 推荐使用 Python 3.10+ 虚拟环境运行控制端脚本：
 
 ```bash
-cd biomystery
+cd evaluation/biomystery
 pip install -r requirements.txt
 ```
 
@@ -85,7 +85,7 @@ data/
 
 ## 4. 服务与 API 密钥配置
 
-运行评测前请准备以下环境变量（也可写入上级目录或本目录的 `.env` 文件中，详见 `../.env.example`）：
+运行评测前请准备以下环境变量（也可写入仓库根目录的 `.env` 文件中，详见 `../../scripts/configs/model.env.example`；注：推理服务端需同时提供 `/models` 列表接口并返回待测 `MODEL_NAME`）：
 
 | 环境变量 | 说明 |
 |---|---|

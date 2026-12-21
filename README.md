@@ -13,13 +13,13 @@
 
 AREX is a series of long-horizon language agents that improve their solutions at test time by verifying intermediate states, reflecting on feedback, and refining their trajectory over multiple rounds. Across three releases—**AREX**, **AREX-2**, and **AREX-3**—this paradigm has expanded from multi-constraint web research to verifiable coding and machine learning engineering, and further to open-ended scientific research.
 
-This repository hosts the unified evaluation suite, dataset contracts, and project website (`assets/site/`) for all eight benchmarks reported across the AREX papers: `LABBench2`, `BioMysteryBench`, `BrowseComp`, `HLE`, `GAIA`, `DeepSearch-QA`, `Frontier-CS`, and `MLE-bench Lite`.
+This repository hosts the unified evaluation suite, dataset contracts, and project website (`assets/site/`) for the eight benchmarks evaluated in AREX-3: `LABBench2`, `BioMysteryBench`, `BrowseComp`, `HLE`, `GAIA`, `DeepSearch-QA`, `Frontier-CS`, and `MLE-bench Lite`.
 
 ## Releases
 
 | Model | Date | Parameters | Core Focus | Paper | Weights | Website |
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: |
-| **AREX-3** | 2026.12 | 27B | Endogenous self-verification for scientific research | *Coming soon* | <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/HF-AREX--3-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-3 on Hugging Face" height="20"></a> | [Website](https://545999961.github.io/AREX/) |
+| **AREX-3** | 2026.12 | 27B | Endogenous self-verification for scientific research | *Coming soon* | *Coming soon* | [Website](https://545999961.github.io/AREX/) |
 | **AREX-2** | 2026.09 | 27B | Long-horizon reflection in coding, MLE, and deep research | <a href="https://arxiv.org/abs/2609.38288"><img src="https://img.shields.io/badge/arXiv-2609.38288-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2609.38288" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex-2"><img src="https://img.shields.io/badge/HF-AREX--2-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-2 on Hugging Face" height="20"></a> | [Website](https://545999961.github.io/AREX/arex-2/) |
 | **AREX** | 2026.07 | 122B-A10B / 4B | Recursive self-improvement for multi-constraint deep research | <a href="https://arxiv.org/abs/2607.21461"><img src="https://img.shields.io/badge/arXiv-2607.21461-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2607.21461" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex"><img src="https://img.shields.io/badge/HF-AREX-FFD21E?logo=huggingface&logoColor=111827" alt="AREX on Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/arex-model/) |
 
@@ -93,7 +93,7 @@ cp scripts/configs/model.env.example .env
 set -a; source .env; set +a
 ```
 
-Every command supports `--dry-run` to preview the exact execution plan without credentials or network calls. API keys are passed via private environment variables and stripped from `python_execute` sandboxes.
+Every `download` and evaluation command supports `--dry-run` to preview the exact execution plan without credentials or network calls. API keys are passed via private environment variables and stripped from `python_execute` sandboxes.
 
 ## Running Evaluations
 
@@ -142,10 +142,10 @@ python3 evaluate.py BrowseComp --n 10 \
 python3 evaluate.py download algorithmic
 python3 evaluate.py algorithmic 1 path/to/solution.cpp --backend docker
 
-# MLE-bench Lite (containerized agent run + host grading)
+# MLE-bench Lite (12h containerized agent run + host grading; paper reports mean Any Medal rate over 3 seeds)
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification --prepare
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification
-MLE_BENCH=$HOME/mle-bench bash scripts/mle/grade.sh runs/<run-dir> leaf-classification
+MLE_BENCH=$HOME/mle-bench bash scripts/mle/grade.sh evaluation/mle/runs/<run-dir> leaf-classification
 ```
 
 ## Citation

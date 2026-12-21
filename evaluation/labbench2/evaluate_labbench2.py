@@ -20,7 +20,7 @@ for p in (str(RUNNER_DIR), str(HARNESS_DIR), str(HARNESS_SRC)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from remote_eval.score_integrity import audit_results
+from remote_eval.score_integrity import audit_results, valid_score
 
 
 def load_panel(panel_name: str, manifest_override: Path | None = None) -> tuple[Path, dict[str, dict], set[tuple[str, str]]]:
@@ -60,7 +60,7 @@ def write_live_summary(output_dir: Path, model_name: str, panel_label: str, expe
                 cid = str(rec.get("id") or "")
                 val = rec.get("scores", {}).get("HybridEvaluator", {}).get("value")
                 if combo and cid:
-                    seen[(combo, cid)] = float(val) if isinstance(val, (int, float)) else None
+                    seen[(combo, cid)] = float(val) if valid_score(rec) and isinstance(val, (int, float)) else None
             except Exception:
                 continue
     reports_dir = output_dir / "reports"
@@ -73,7 +73,7 @@ def write_live_summary(output_dir: Path, model_name: str, panel_label: str, expe
                     cid = str(case.get("id") or "")
                     val = case.get("scores", {}).get("HybridEvaluator", {}).get("value")
                     if cid:
-                        seen[(combo, cid)] = float(val) if isinstance(val, (int, float)) else None
+                        seen[(combo, cid)] = float(val) if valid_score(case) and isinstance(val, (int, float)) else None
             except Exception:
                 continue
 
@@ -107,7 +107,11 @@ def build_runtime_env(args: argparse.Namespace, output_dir: Path, judge_spec: st
 
     solver_api_key = (args.api_key or env.get("LABBENCH_API_KEY") or env.get("OPENAI_API_KEY") or "EMPTY").strip()
     judge_base_url = (args.judge_base_url or env.get("JUDGE_BASE_URL") or "").strip()
-    judge_api_key = (args.judge_api_key or env.get("JUDGE_API_KEY") or env.get("OPENAI_API_KEY") or "").strip()
+    same_endpoint = bool(judge_base_url and args.base_url and judge_base_url.rstrip("/") == args.base_url.rstrip("/"))
+    raw_judge_key = (args.judge_api_key or env.get("JUDGE_API_KEY") or "").strip()
+    if not raw_judge_key and same_endpoint and solver_api_key and solver_api_key != "EMPTY":
+        raw_judge_key = solver_api_key
+    judge_api_key = "" if (raw_judge_key == "EMPTY" and not same_endpoint) else raw_judge_key
 
     env.update(
         {
@@ -183,7 +187,14 @@ def run_eval_mode(args: argparse.Namespace) -> tuple[dict[str, object], int]:
 
     previous = None
     plan_file = output_dir / "DELIVERY_PLAN.json"
-    if args.resume and plan_file.is_file():
+    existing_reports = (output_dir / "reports").is_dir() and any((output_dir / "reports").glob("*/*/report.json"))
+    if not args.dry_run and (plan_file.is_file() or existing_reports):
+        if not args.resume:
+            raise ValueError(
+                f"Output directory {output_dir} already contains prior run artifacts; pass --resume or choose a fresh --output directory"
+            )
+        if not plan_file.is_file():
+            raise ValueError(f"Cannot --resume {output_dir}: missing DELIVERY_PLAN.json provenance")
         previous = json.loads(plan_file.read_text(encoding="utf-8"))
         panel_ok = (previous.get("panel") == panel_label) or args.allow_panel_expand
         if not panel_ok or previous.get("solver") != {"model_id": args.model, "base_url": args.base_url}:
@@ -354,13 +365,22 @@ def main() -> int:
         parser.error("--parallel must be >= 1")
 
     if args.mode == "check-tools":
-        return subprocess.run([sys.executable, "-B", str(HERE / "check_tools.py")], check=False).returncode
-
-    if args.mode == "summarize":
+        if args.dry_run:
+            print(json.dumps({"mode": "check-tools", "dry_run": True}, indent=2))
+            return 0
         judge_spec, judge_id = normalize_judge_spec(args.judge_model)
         env, _ = build_runtime_env(args, args.output.expanduser().resolve(), judge_spec, judge_id)
+        return subprocess.run([sys.executable, "-B", str(HERE / "check_tools.py")], env=env, check=False).returncode
+
+    if args.mode == "summarize":
+        output_dir = args.output.expanduser().resolve()
+        if args.dry_run:
+            print(json.dumps({"mode": "summarize", "output": str(output_dir), "dry_run": True}, indent=2))
+            return 0
+        judge_spec, judge_id = normalize_judge_spec(args.judge_model)
+        env, _ = build_runtime_env(args, output_dir, judge_spec, judge_id)
         return subprocess.run(
-            [sys.executable, "-B", str(RUNNER_DIR / "remote_eval" / "summarize_matrix.py"), str(args.output.expanduser().resolve())],
+            [sys.executable, "-B", str(RUNNER_DIR / "remote_eval" / "summarize_matrix.py"), str(output_dir)],
             cwd=str(RUNNER_DIR),
             env=env,
             check=False,
@@ -393,6 +413,20 @@ def main() -> int:
                 env=env,
                 check=False,
             )
+            _, _, expected = load_panel(args.panel, args.sample_manifest)
+            if args.combo:
+                selected = set(args.combo)
+                expected = {item for item in expected if item[0] in selected}
+            results = audit_results(output_dir, expected)
+            final_rc = rc or (0 if results["is_complete"] else 2)
+            (output_dir / "RESULT_VALIDATION.json").write_text(
+                json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+            (output_dir / "EXIT.json").write_text(
+                json.dumps({"returncode": final_rc, "complete_valid_scoring": results["is_complete"]}, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            return final_rc
         return rc
 
     result, code = run_eval_mode(args)

@@ -9,13 +9,11 @@ def command(repo_root: Path, problem: str, solution: str, *, track: str = "algor
     source_root = repo_root / "evaluation" / "frontier" / "source"
     if not (source_root / "frontier_cs").is_dir():
         raise FileNotFoundError(source_root / "frontier_cs")
-    args = [sys.executable, "-c", "from frontier_cs.cli import main; main()", "eval", track, problem, solution]
+    args = [sys.executable, "-c", "import sys; from frontier_cs.cli import main; sys.exit(main())", "eval", track, problem, solution]
     if backend:
         args += ["--backend", backend]
     if judge_url:
         args += ["--judge-url", judge_url]
-    if dry_run:
-        args += ["--dry-run"]
     env = os.environ.copy()
     env["PYTHONPATH"] = str(source_root) + os.pathsep + env.get("PYTHONPATH", "")
     env["FRONTIER_CS_ALGORITHMIC_PATH"] = str(repo_root / "data" / "algorithmic")

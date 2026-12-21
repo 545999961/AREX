@@ -44,12 +44,12 @@ python3 evaluate.py BrowseComp --n 1 --dry-run
 
 ## 深度研究数据集
 
-每题写出 `result.json`。汇总 `score_result.score` 前请先检查 `status`、`official_scorer`、`judge_raw` 和错误字段。缺少数据或凭据属于配置错误，不应统计为模型答错。
+每题写出 `result.json`。汇总 `score_result.score`（DeepSearch-QA 论文汇报的 F1 请读取 `score_result.metrics.f1_score` 并乘以 100）前请先检查 `status`、`official_scorer`、`judge_raw` 和错误字段。缺少数据或凭据属于配置错误，不应统计为模型答错。
 
 | 数据集 | 输入和计分 |
 | --- | --- |
-| BrowseComp | 加密 CSV；BrowseComp 官方 judge |
-| DeepSearch-QA | CSV；官方 Gemini-autorater 风格 scorer（论文汇报 `F1`） |
+| BrowseComp | 加密 CSV；BrowseComp 官方 judge（`score_result.score`，%） |
+| DeepSearch-QA | CSV；官方 Gemini-autorater 风格 scorer（`score_result.metrics.f1_score`，0–1 区间，论文汇报百分比 `F1`） |
 | HLE | 纯文本 HLE JSONL；HLE judge，另有 `metrics.full_credit` |
 | GAIA-2023-validation-text-103 | 纯文本 GAIA JSONL；WebAgent 风格 text judge |
 
@@ -75,11 +75,11 @@ checker 会返回 `scoreRatio`、`scoreRatioUnbounded` 等 case 分数。
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification --prepare
 MLE_BENCH=$HOME/mle-bench python3 evaluate.py mle leaf-classification
 MLE_BENCH=$HOME/mle-bench \
-  bash scripts/mle/grade.sh runs/<run-dir> leaf-classification
+  bash scripts/mle/grade.sh evaluation/mle/runs/<run-dir> leaf-classification
 ```
 
 最终指标看 `grade.log` 里的 `score`、`valid_submission` 和 medal/threshold 字段。
 
 ## 可复现记录
 
-深度研究评测写出 `run_metadata.json`，LABBench2 写出 `DELIVERY_PLAN.json` 与 `RESULT_VALIDATION.json`，BioMysteryBench 写出 `protocol.json` 与各 split 清单，均记录协议、模型与代码哈希，且不落盘任何 API 密钥明文。上游版本和许可见 `SNAPSHOT.txt`、`THIRD_PARTY_NOTICES.md`。
+深度研究评测写出 `run_metadata.json`，LABBench2 写出 `DELIVERY_PLAN.json` 与 `RESULT_VALIDATION.json`，BioMysteryBench 写出 `protocol.json` 与各 split 清单，均记录协议、模型与代码哈希，且不落盘任何 API 密钥明文。组件来源说明与开源许可见 `SNAPSHOT.txt`、`THIRD_PARTY_NOTICES.md`。

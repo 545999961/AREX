@@ -100,11 +100,30 @@ def prepare_one(name: str, root: Path, *, revision: str = "main", force: bool = 
         stage.unlink(missing_ok=True)
 
 
+def _resolve_bmb_dir(root: Path) -> Path:
+    explicit = os.environ.get("BMB_DATA_ROOT", "")
+    if explicit:
+        return Path(explicit).expanduser().resolve()
+    shared_dir = (root / "BioMysteryBench").resolve()
+    local_dir = (ROOT / "evaluation" / "biomystery" / "data").resolve()
+    if (shared_dir / "biomysterybench_full90.csv").is_file():
+        return shared_dir
+    if (local_dir / "biomysterybench_full90.csv").is_file():
+        return local_dir
+    return shared_dir
+
+
+def _bmb_is_ready(bmb_dir: Path) -> bool:
+    csv_ok = (bmb_dir / "biomysterybench_full90.csv").is_file()
+    zips_dir = bmb_dir / "data_full"
+    return csv_ok and zips_dir.is_dir() and len(list(zips_dir.glob("*.zip"))) >= 90
+
+
 def run(ns) -> int:
     root = data_root(ns.data_root)
-    names = ns.dataset or list(CATALOG)
+    names = list(ns.dataset) if ns.dataset else list(CATALOG)
     if ns.all:
-        names = [*CATALOG, "algorithmic"]
+        names = list(dict.fromkeys([*names, *CATALOG, "labbench2", "biomystery", "algorithmic"]))
     if ns.list:
         names = research_names()
         existing = dataset_paths(root, names, use_legacy=not (ns.data_root or os.environ.get("AREX_DATA_ROOT")))
@@ -112,13 +131,18 @@ def run(ns) -> int:
             path = Path(existing.get(name, "")) if existing.get(name) else None
             ready = path is not None and path_is_ready(path)
             print(f"{'READY' if ready else 'MISSING':7} {name:32} {path or '(no path in config)'}")
-        bmb_dir = Path(os.environ.get("BMB_DATA_ROOT") or (root / "BioMysteryBench")).expanduser()
-        if not bmb_dir.exists() and (ROOT / "evaluation/biomystery/data").exists():
-            bmb_dir = ROOT / "evaluation/biomystery/data"
-        bmb_ready = (bmb_dir / "biomysterybench_full90.csv").is_file()
+        bmb_dir = _resolve_bmb_dir(root)
+        bmb_ready = _bmb_is_ready(bmb_dir)
         print(f"{'READY' if bmb_ready else 'MISSING':7} {'BioMysteryBench':32} {bmb_dir} (download biomystery)")
-        lb2_cache = Path(os.environ.get("LABBENCH2_CACHE_DIR", Path.home() / ".cache" / "labbench2")).expanduser()
-        lb2_ready = lb2_cache.is_dir() and any(lb2_cache.iterdir())
+        raw_lb2 = os.environ.get("LABBENCH2_CACHE_DIR", "")
+        lb2_cache = (
+            (ROOT / raw_lb2).resolve()
+            if raw_lb2 and not Path(raw_lb2).expanduser().is_absolute()
+            else Path(raw_lb2 or (Path.home() / ".cache" / "labbench2")).expanduser().resolve()
+        )
+        lb2_ready = lb2_cache.is_dir() and any(
+            p.name not in {".lock"} and not p.name.endswith(".lock") for p in lb2_cache.iterdir()
+        )
         print(f"{'READY' if lb2_ready else 'ON-DEMAND':9} {'LABBench2':30} {lb2_cache} (download labbench2)")
         print(f"Frontier-CS: {ROOT / 'data/algorithmic/problems'} (download algorithmic)")
         return 0
@@ -140,8 +164,14 @@ def run(ns) -> int:
             elif name == "labbench2":
                 panel = getattr(ns, "panel", "full2540") or "full2540"
                 cmd = [sys.executable, str(ROOT / "evaluation/labbench2/prefetch_dataset.py"), "--panel", panel]
-                if os.environ.get("LABBENCH2_CACHE_DIR"):
-                    cmd += ["--cache-dir", os.environ["LABBENCH2_CACHE_DIR"]]
+                raw_lb2 = os.environ.get("LABBENCH2_CACHE_DIR", "")
+                if raw_lb2:
+                    lb2_path = (
+                        (ROOT / raw_lb2).resolve()
+                        if not Path(raw_lb2).expanduser().is_absolute()
+                        else Path(raw_lb2).expanduser().resolve()
+                    )
+                    cmd += ["--cache-dir", str(lb2_path)]
                 subprocess.run(cmd, cwd=ROOT / "evaluation/labbench2", check=True)
             elif name == "biomystery":
                 bmb_target = Path(os.environ.get("BMB_DATA_ROOT") or (root / "BioMysteryBench")).expanduser().resolve()

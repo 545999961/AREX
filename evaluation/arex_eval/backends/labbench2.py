@@ -52,18 +52,33 @@ def command(
     if not dry_run and mode == "eval" and not resolved_model:
         raise ValueError("Specify --model (or set AREX_MODEL_NAME / MODEL_NAME)")
 
+    for value in extra or []:
+        if "api_key" in value.lower() or "api-key" in value.lower():
+            raise ValueError("Pass keys through --api-key-env/--judge-api-key-env, not --extra")
+
     # Propagate API keys through private subprocess environment only (never via CLI args).
     if api_key_env and env.get(api_key_env):
         env["OPENAI_API_KEY"] = env[api_key_env]
         env["LABBENCH_API_KEY"] = env[api_key_env]
+        if api_key_env not in ("OPENAI_API_KEY", "LABBENCH_API_KEY"):
+            env.pop(api_key_env, None)
     elif not env.get("OPENAI_API_KEY"):
         env["OPENAI_API_KEY"] = "EMPTY"
 
     if judge_api_key_env and env.get(judge_api_key_env):
         env["JUDGE_API_KEY"] = env[judge_api_key_env]
+        if judge_api_key_env != "JUDGE_API_KEY":
+            env.pop(judge_api_key_env, None)
+
+    if sandbox_backend:
+        env["LABBENCH_TOOL_SANDBOX_BACKEND"] = sandbox_backend
+    if web_backend:
+        env["LABBENCH_WEB_BACKEND"] = web_backend
 
     args = [sys.executable, "-u", str(entry), mode]
     if mode == "check-tools":
+        if dry_run:
+            args.append("--dry-run")
         for flag in extra or []:
             args.append(flag)
         return args, env

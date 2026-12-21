@@ -16,6 +16,7 @@ data/files/legacy/HLE/*.jsonl
 # Scientific benchmark runtime environments, downloaded archives, and outputs
 evaluation/biomystery/data/
 evaluation/biomystery/env_agent/
+evaluation/biomystery/.setup_tools/
 evaluation/biomystery/skills/
 evaluation/biomystery/results/
 evaluation/labbench2/results/

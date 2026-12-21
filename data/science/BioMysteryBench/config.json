@@ -27,9 +27,9 @@
   "scorer": {
     "type": "biomystery_binary_rubric_judge",
     "metrics": [
-      "easy_accuracy",
-      "hard_accuracy",
-      "accuracy_full_lb_pct"
+      "easy.accuracy_pct",
+      "hard.accuracy_pct",
+      "full90.accuracy_full_lb_pct"
     ],
     "uncompleted_score": 0
   }

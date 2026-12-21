@@ -8,9 +8,10 @@ COMP="${2:?usage: scripts/grade.sh <run-dir> <competition-id>}"
 MLE_BENCH="${MLE_BENCH:?set MLE_BENCH to your mle-bench checkout}"
 DATA_DIR="${DATA_DIR:-$HOME/.cache/mle-bench/data}"
 
+RUN="$(cd "$RUN" && pwd)"
 SUB="$RUN/submission/submission.csv"
 [ -f "$SUB" ] || { echo "no submission at $SUB" >&2; exit 1; }
 
 cd "$MLE_BENCH"
-mlebench grade-sample "$(cd "$(dirname "$SUB")" && pwd)/$(basename "$SUB")" "$COMP" \
+mlebench grade-sample "$SUB" "$COMP" \
   --data-dir "$DATA_DIR" | tee "$RUN/grade.log"

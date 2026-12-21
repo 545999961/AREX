@@ -19,7 +19,7 @@ def sha256(path: Path) -> str:
 
 def download(url: str, destination: Path, expected_sha256: str = "") -> Path:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    request = urllib.request.Request(url, headers={"User-Agent": "arex-v2/0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "arex-eval/0.3"})
     with urllib.request.urlopen(request) as response, destination.open("wb") as handle:
         shutil.copyfileobj(response, handle, length=1024 * 1024)
     if expected_sha256 and sha256(destination) != expected_sha256.lower():

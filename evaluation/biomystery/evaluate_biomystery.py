@@ -175,6 +175,9 @@ def run_judge_only(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if args.mode == "check-tools":
+        if args.dry_run:
+            print(json.dumps({"mode": "check-tools", "dry_run": True}, indent=2))
+            return 0
         from check_tools import main as check_tools_main
         return check_tools_main()
 
@@ -282,9 +285,7 @@ def main(argv: list[str] | None = None) -> int:
             observer.close()
             observer = None
 
-        if any(codes.values()):
-            return 2
-
+        infer_failed = any(codes.values())
         if args.mode != "infer":
             prepared = {s: j.prepare_split(s, target_id, args.output_root, rows, ids) for s in splits}
             payloads = {
@@ -293,8 +294,9 @@ def main(argv: list[str] | None = None) -> int:
             }
             if len(splits) == 2:
                 j.write_all_summary(target_id, args.output_root, payloads)
-            return int(any(p["summary"]["total"]["judge_failed"] for p in payloads.values())) * 2
-        return 0
+            judge_failed = any(p["summary"]["total"]["judge_failed"] for p in payloads.values())
+            return 2 if (infer_failed or judge_failed) else 0
+        return 2 if infer_failed else 0
     finally:
         if observer:
             observer.close()

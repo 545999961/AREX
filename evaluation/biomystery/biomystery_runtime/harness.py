@@ -1008,14 +1008,20 @@ def _build_worker_launch(namespace: dict):
     env_prefix = namespace["__env_prefix__"]
 
     env = os.environ.copy()
-    for secret_key in (
-        "OPENAI_API_KEY", "OPENAI_BASE_URL",
-        "JUDGE_API_KEY", "JUDGE_BASE_URL", "JUDGE_MODEL",
-        "SERPER_API_KEY", "JINA_API_KEY",
-        "SUMMARY_API_KEY", "SUMMARY_BASE_URL",
-        "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN",
-    ):
-        env.pop(secret_key, None)
+    for secret_key in list(env):
+        upper = secret_key.upper()
+        if (
+            secret_key in (
+                "OPENAI_API_KEY", "OPENAI_BASE_URL",
+                "JUDGE_API_KEY", "JUDGE_BASE_URL", "JUDGE_MODEL",
+                "SERPER_API_KEY", "JINA_API_KEY",
+                "SUMMARY_API_KEY", "SUMMARY_BASE_URL",
+                "MODEL_API_KEY", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN",
+            )
+            or upper.endswith(("_API_KEY", "_TOKEN", "_SECRET", "_PASSWORD"))
+            or upper.startswith(("OPENAI_", "JUDGE_", "ANTHROPIC_", "GEMINI_", "SERPER_", "JINA_", "AREX_"))
+        ):
+            env.pop(secret_key, None)
 
     env["BMB_AGENT_PKG_DIR"] = pkg_dir
     env["BMB_AGENT_WORK_DIR"] = work_dir
