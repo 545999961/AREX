@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>AREX-3: Advancing Long-Horizon Agents for Scientific Research</title>
+  <meta name="description" content="AREX-3 is a 27B self-improving agent that extends the AREX series into open-ended scientific research through endogenous self-verification and key-step supervision.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AREX-3">
+  <meta property="og:title" content="AREX-3: Advancing Long-Horizon Agents for Scientific Research">
+  <meta property="og:description" content="Endogenous self-verification across multimodal literature, bioinformatics, deep research, and engineering—reaching 76.1 on LABBench2 and 73.3 on BioMysteryBench with 27B parameters.">
+  <meta property="og:image" content="https://545999961.github.io/AREX/media/arex-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AREX geometric logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://545999961.github.io/AREX/media/arex-preview.png">
+  <meta name="twitter:image:alt" content="AREX geometric logo">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/arex-favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="media/arex-touch-icon.png">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/arex-v3-benchmark-results.svg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="wordmark" href="#top" aria-label="AREX-3 home">
+        <img src="media/arex-mark.png" width="28" height="28" alt="">
+        <span>AREX<span class="wordmark-version">-3</span></span>
+      </a>
+
+      <div class="version-pill-nav" aria-label="AREX series releases">
+        <a href="./" aria-current="page">AREX-3</a>
+        <a href="./arex-2/">AREX-2</a>
+        <a href="https://vectorspacelab.github.io/arex-model/" target="_blank" rel="noopener noreferrer">AREX</a>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#results">Results</a>
+        <a href="#verification">Method</a>
+        <a href="#framework">Training</a>
+        <a href="#evaluation">Benchmarks</a>
+      </nav>
+
+      <a class="header-app-link" href="https://huggingface.co/collections/BAAI/arex" target="_blank" rel="noopener noreferrer">
+        Models <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-shell">
+        <header class="hero-copy">
+          <div class="hero-brand">
+            <img src="media/arex-mark.png" width="23" height="23" alt="">
+            <span>AREX-3</span>
+            <span class="hero-brand-dot" aria-hidden="true">·</span>
+            <span class="hero-brand-scale">27B</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title" aria-label="AREX-3: Advancing Long-Horizon Agents for Scientific Research">
+            <span class="typing-reserve" aria-hidden="true">Advancing Long-Horizon Agents<br class="title-break"> for Scientific Research.</span>
+            <span class="typing-line" aria-hidden="true"><span id="typed-phrase">Advancing Long-Horizon Agents<br class="title-break"> for Scientific Research.</span><span class="typing-caret"></span></span>
+          </h1>
+
+          <p class="hero-note">
+            In open-ended science, an analysis can execute without error and still reach the wrong conclusion.
+            <span class="nowrap">AREX-3</span> actively verifies its assumptions and intermediate results before answering.
+          </p>
+        </header>
+
+        <figure class="results-figure" id="results" aria-label="AREX-3 experimental figures">
+          <div class="results-controls" role="tablist" aria-label="Choose an experimental figure">
+            <button class="results-selector" type="button" role="tab" id="fig-tab-0"
+              data-result-index="0" aria-controls="results-benchmarks" aria-selected="true" tabindex="0">
+              Overview
+            </button>
+            <button class="results-selector" type="button" role="tab" id="fig-tab-1"
+              data-result-index="1" aria-controls="results-pareto" aria-selected="false" tabindex="-1">
+              Parameter Efficiency
+            </button>
+            <button class="results-selector" type="button" role="tab" id="fig-tab-2"
+              data-result-index="2" aria-controls="results-labbench2" aria-selected="false" tabindex="-1">
+              Artifact Verification
+            </button>
+            <button class="results-selector" type="button" role="tab" id="fig-tab-3"
+              data-result-index="3" aria-controls="results-hle" aria-selected="false" tabindex="-1">
+              Transfer &amp; Scaling
+            </button>
+          </div>
+
+          <div class="figure-viewport results-viewport" tabindex="0" role="region" aria-label="Experimental figure stage">
+            <div class="results-slide is-active" id="results-benchmarks" data-result-slide
+              role="tabpanel" aria-labelledby="fig-tab-0">
+              <img src="media/arex-v3-benchmark-results.svg" width="774" height="342"
+                alt="Results of AREX-3 (27B) on six representative benchmarks compared with selected closed- and open-weight models: LABBench2 76.1, BioMysteryBench 73.3, BrowseComp 85.7, HLE 56.6, Frontier-CS 73.9, and MLE-Lite 81.8."
+                fetchpriority="high" loading="eager">
+            </div>
+
+            <div class="results-slide results-slide--pareto" id="results-pareto" data-result-slide
+              role="tabpanel" aria-labelledby="fig-tab-1" hidden>
+              <img src="media/arex-3-pareto-2x3.svg" width="880" height="564"
+                alt="Model size versus performance across six benchmarks on a logarithmic parameter scale. AREX-3 (27B) matches or exceeds closed-weight frontier models and open-weight models up to 2.8T parameters."
+                loading="lazy" decoding="async">
+            </div>
+
+            <div class="results-slide results-pair results-pair--equal" id="results-labbench2" data-result-slide
+              role="tabpanel" aria-labelledby="fig-tab-2" hidden>
+              <div class="subfigure">
+                <img src="media/arex-3-labbench2-text.svg" width="456" height="300"
+                  alt="LABBench2 text and database retrieval micro-averaged accuracy across ten models: Kimi-K3.1 Pro 87.5, AREX-3 84.0 (6th of 10)."
+                  loading="lazy" decoding="async">
+                <p class="subfigure-label"><span>(a)</span> Text and database retrieval — 495 open-web tasks</p>
+              </div>
+              <div class="subfigure">
+                <img src="media/arex-3-labbench2-artifacts.svg" width="456" height="300"
+                  alt="LABBench2 web-grounded scientific artifacts micro-averaged accuracy across ten models: AREX-3 ranks 1st at 65.6, 6.9 points ahead of Kimi-K3.1 Pro at 58.7."
+                  loading="lazy" decoding="async">
+                <p class="subfigure-label"><span>(b)</span> Web-grounded scientific artifacts — 540 open-web tasks</p>
+              </div>
+            </div>
+
+            <div class="results-slide results-pair results-pair--hle" id="results-hle" data-result-slide
+              role="tabpanel" aria-labelledby="fig-tab-3" hidden>
+              <div class="subfigure">
+                <img src="media/arex-3-hle-discipline.svg" width="512" height="270"
+                  alt="Accuracy by academic discipline on HLE comparing AREX-3 (56.6) and AREX-2 (52.6): AREX-3 improves across seven of eight disciplines, led by Humanities/Social Science (+7.2) and Chemistry (+5.9)."
+                  loading="lazy" decoding="async">
+                <p class="subfigure-label"><span>(a)</span> Accuracy across eight HLE academic disciplines</p>
+              </div>
+              <div class="subfigure">
+                <img src="media/arex-3-hle-scaling.svg" width="396" height="270"
+                  alt="Test-time scaling on HLE: AREX-3 reaches 54.6 at ~40 tool calls per question (exceeding AREX-2's full-budget 52.6) and scales to 56.6."
+                  loading="lazy" decoding="async">
+                <p class="subfigure-label"><span>(b)</span> Accuracy versus mean tool calls per question</p>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="results-captions">
+            <div class="results-caption is-active" data-result-caption>
+              <span class="caption-lead">Results on six representative benchmarks compared with selected closed- and open-weight models.</span>
+              <span class="figure-meta">AREX-3 · 27B</span>
+              <span class="figure-note">LABBench2: 2,540 tasks across 19 splits. BioMysteryBench: 90 investigations. HLE: text-only with tools for AREX-3; see <a href="#evaluation">full comparison tables</a> below for all eight benchmarks, larger baselines, and per-model HLE / MLE-Lite settings.</span>
+            </div>
+            <div class="results-caption" data-result-caption hidden>
+              <span class="caption-lead">Model size versus performance across scientific research, deep research, and engineering.</span>
+              <span class="figure-meta">27B vs. 300B–2.8T</span>
+              <span class="figure-note">Total model parameters shown on a logarithmic axis. With 27B parameters, AREX-3 competes directly with closed frontier models and open-weight models over 100× its size.</span>
+            </div>
+            <div class="results-caption" data-result-caption hidden>
+              <span class="caption-lead">Separating post-retrieval verification from surface search across two LABBench2 open-web regimes.</span>
+              <span class="figure-meta">+6.9 pts on artifacts</span>
+              <span class="figure-note">Under an identical open-web environment without pre-supplied files, AREX-3 ranks 6th on text/database passages (84.0) yet rises to 1st on figures, tables, supplementary files, and cloning workflows (65.6 vs. 58.7 for Kimi-K3.1 Pro).</span>
+            </div>
+            <div class="results-caption" data-result-caption hidden>
+              <span class="caption-lead">Cross-discipline generalization and test-time tool efficiency from AREX-2 to AREX-3 on HLE.</span>
+              <span class="figure-meta">52.6 → 56.6 (+4.0)</span>
+              <span class="figure-note">Scientific post-training transfers well beyond life sciences—improving 7 of 8 disciplines—and surpasses AREX-2's full-budget 52.6 within ~40 tool calls per question (54.6).</span>
+            </div>
+          </figcaption>
+          <p class="figure-scroll-hint">Scroll horizontally to inspect the full figure <span aria-hidden="true">↔</span></p>
+        </figure>
+
+        <a class="section-cue" href="#verification">
+          <span>How endogenous self-verification works</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="idea-section" id="verification" aria-labelledby="concept-title">
+      <div class="section-shell idea-layout">
+        <div class="idea-copy">
+          <p class="eyebrow">Endogenous self-verification</p>
+          <h2 id="concept-title">Catching silent flaws<br><em>inside the workflow.</em></h2>
+          <p class="idea-intro">
+            In coding and ML competitions, unit tests and validation scores immediately reveal whether an edit helped. Open-ended scientific workflows provide no such oracle: a script can exit cleanly while misaligning sample metadata, misreading a crowded axis tick, or designing primers on the wrong strand.
+          </p>
+          <p class="idea-intro">
+            Rather than trusting clean execution logs, <span class="nowrap">AREX-3</span> treats intermediate outputs as testable hypotheses—designing targeted checks across three complementary modes:
+          </p>
+
+          <dl class="mode-list">
+            <div>
+              <dt>Programmatic &amp; <em>in silico</em> checks</dt>
+              <dd>Asserts schema alignment and coordinate/strand conventions in Python or R, and simulates PCR amplification and molecular assemblies before committing answers.</dd>
+            </div>
+            <div>
+              <dt>Fine-grained visual inspection</dt>
+              <dd>Writes code to crop and magnify dense sub-panels, gel lanes, and supplementary tables at high DPI rather than guessing from coarse full-page views.</dd>
+            </div>
+            <div>
+              <dt>Multi-source cross-validation</dt>
+              <dd>Reconciles extracted claims, identifiers, and sequence annotations across manuscripts, supplementary files, patents, and biological databases.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="idea-visual">
+          <figure class="loop-figure" aria-label="The endogenous self-verification loop">
+            <svg class="idea-loop" viewBox="0 0 440 232" role="img" aria-labelledby="idea-loop-title idea-loop-desc">
+              <title id="idea-loop-title">Formulate, question, verify, revise</title>
+              <desc id="idea-loop-desc">After forming an intermediate analytical result, AREX-3 identifies silent failure modes, runs a targeted diagnostic action, and uses the returned observation to confirm or revise before proceeding.</desc>
+              <defs>
+                <marker id="idea-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1 6 4 1 7" fill="none" stroke="#8c95a3" stroke-width="1.3"/>
+                </marker>
+              </defs>
+              <g class="idea-loop-connectors" marker-end="url(#idea-arrow)">
+                <path d="M170 50H262"/>
+                <path d="M352 84V140"/>
+                <path d="M270 182H178"/>
+                <path d="M88 148V92"/>
+              </g>
+              <g class="idea-loop-node" data-loop-step="0">
+                <rect x="12" y="16" width="158" height="66" rx="6"/>
+                <text class="idea-loop-step" x="27" y="40">01</text>
+                <text class="idea-loop-name" x="50" y="41">Analyze</text>
+                <text class="idea-loop-detail" x="27" y="63">Form intermediate claim</text>
+              </g>
+              <g class="idea-loop-node" data-loop-step="1">
+                <rect x="270" y="16" width="158" height="66" rx="6"/>
+                <text class="idea-loop-step" x="285" y="40">02</text>
+                <text class="idea-loop-name" x="308" y="41">Suspect</text>
+                <text class="idea-loop-detail" x="285" y="63">Spot silent failure mode</text>
+              </g>
+              <g class="idea-loop-node idea-loop-node--accent" data-loop-step="2">
+                <rect x="270" y="148" width="158" height="66" rx="6"/>
+                <text class="idea-loop-step" x="285" y="172">03</text>
+                <text class="idea-loop-name" x="308" y="173">Verify</text>
+                <text class="idea-loop-detail" x="285" y="195">Run diagnostic check</text>
+              </g>
+              <g class="idea-loop-node" data-loop-step="3">
+                <rect x="12" y="148" width="158" height="66" rx="6"/>
+                <text class="idea-loop-step" x="27" y="172">04</text>
+                <text class="idea-loop-name" x="50" y="173">Revise</text>
+                <text class="idea-loop-detail" x="27" y="195">Repair or confirm claim</text>
+              </g>
+              <text class="idea-loop-center" x="220" y="111" text-anchor="middle">ENDOGENOUS</text>
+              <text class="idea-loop-center" x="220" y="126" text-anchor="middle">FEEDBACK</text>
+            </svg>
+          </figure>
+
+          <div class="case-notebook" aria-label="Worked verification examples from scientific evaluations">
+            <div class="notebook-head">
+              <span class="notebook-kicker">Worked failure modes</span>
+              <div class="notebook-tabs" role="tablist" aria-label="Verification mode examples">
+                <button class="notebook-tab" type="button" role="tab" id="mode-tab-visual"
+                  data-verify-mode="visual" aria-controls="mode-panel-visual" aria-selected="true" tabindex="0">
+                  Figures
+                </button>
+                <button class="notebook-tab" type="button" role="tab" id="mode-tab-insilico"
+                  data-verify-mode="insilico" aria-controls="mode-panel-insilico" aria-selected="false" tabindex="-1">
+                  Genomics &amp; Cloning
+                </button>
+                <button class="notebook-tab" type="button" role="tab" id="mode-tab-multisource"
+                  data-verify-mode="multisource" aria-controls="mode-panel-multisource" aria-selected="false" tabindex="-1">
+                  Multi-Source
+                </button>
+              </div>
+            </div>
+
+            <div class="notebook-panel is-active" id="mode-panel-visual" data-trace-panel="visual"
+              role="tabpanel" aria-labelledby="mode-tab-visual">
+              <p class="notebook-title">Dense multi-panel plot &amp; protocol troubleshooting</p>
+              <dl class="notebook-steps">
+                <div>
+                  <dt>Silent risk</dt>
+                  <dd>Full-page PDF rendering blurs overlapping dose-response curves, log-scale minor ticks, and gel lane markers without triggering any tool error.</dd>
+                </div>
+                <div>
+                  <dt>Verification</dt>
+                  <dd>Renders the target page via PyMuPDF, crops the exact sub-panel and legend bounding box in Python, and re-reads the magnified crop as a high-DPI visual frame.</dd>
+                </div>
+                <div>
+                  <dt>Measured impact</dt>
+                  <dd>Spontaneously invoked on <strong>89.6%</strong> of attached-file and <strong>69.3%</strong> of open-web figure tasks, lifting open-web figure accuracy by <strong>+14.5 pts</strong> (62.9 vs. 48.4) and troubleshooting protocols by <strong>+24.0 pts</strong> (71.2 vs. 47.2).</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="notebook-panel" id="mode-panel-insilico" data-trace-panel="insilico"
+              role="tabpanel" aria-labelledby="mode-tab-insilico" hidden>
+              <p class="notebook-title">Break-point localization &amp; molecular cloning design</p>
+              <dl class="notebook-steps">
+                <div>
+                  <dt>Silent risk</dt>
+                  <dd>Paired-end WGS alignment and primer-design scripts exit with code 0 even when 0-based vs. 1-based indexing or strand orientation shifts coordinates by 5–66 bp.</dd>
+                </div>
+                <div>
+                  <dt>Verification</dt>
+                  <dd>Cross-checks coincident 5′ and 3′ blunt-cut read spikes in 1-based coordinates, and simulates full PCR amplicons, homology overlaps, and reading-frame translation <em>in silico</em>.</dd>
+                </div>
+                <div>
+                  <dt>Measured impact</dt>
+                  <dd>Uniquely pinpoints exact cleavage loci where baselines report shifted coordinates at 90–95% confidence, and reaches <strong>93.3%–100.0%</strong> accuracy across deterministically graded primer, oligo, and ligation subtasks.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="notebook-panel" id="mode-panel-multisource" data-trace-panel="multisource"
+              role="tabpanel" aria-labelledby="mode-tab-multisource" hidden>
+              <p class="notebook-title">Cross-database reconciliation &amp; calibrated stopping</p>
+              <dl class="notebook-steps">
+                <div>
+                  <dt>Silent risk</dt>
+                  <dd>Main-text summaries or outdated gene aliases can diverge from supplementary spreadsheets, patent claims, or canonical RefSeq / UniProt records.</dd>
+                </div>
+                <div>
+                  <dt>Verification</dt>
+                  <dd>Queries primary database accessions and supplementary tables directly, reconciling units, clinical trial arms, and sequence hashes before finalizing confidence.</dd>
+                </div>
+                <div>
+                  <dt>Measured impact</dt>
+                  <dd>Reaches <strong>94.5%</strong> accuracy on high-confidence (≥90%) BioMysteryBench predictions (calibration AUROC <strong>0.897</strong>) while converging in <strong>28.6K</strong> output tokens—<strong>2.7×–4.0×</strong> fewer than frontier closed models.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section" id="framework" aria-labelledby="framework-title">
+      <div class="section-shell">
+        <header class="section-copy">
+          <div>
+            <p class="eyebrow">Post-training framework</p>
+            <h2 id="framework-title">Supervise the steps<br>that verify and recover.</h2>
+          </div>
+          <p>
+            We construct verifiable scientific tasks from primary literature, dense figures, and biomedical databases, and collect trajectories in the same isolated literature and bioinformatics workspaces used at evaluation—retaining both proactive verification traces and error-recovery trajectories.
+          </p>
+        </header>
+
+        <figure class="method-figure">
+          <div class="figure-viewport method-viewport" tabindex="0" role="region" aria-label="AREX-3 post-training and endogenous self-verification framework diagram">
+            <img src="media/arex-3-method.svg" width="1152" height="576"
+              alt="Overview of the AREX-3 framework. Left: scientific task synthesis, multi-domain trajectory collection across literature, bioinformatics, deep research, and engineering workspaces, and quality filtering. Center: endogenous self-verification loop across programmatic and in silico validation, fine-grained visual inspection, and multi-source cross-validation. Right: key-step supervision applying a binary loss mask to decisive analytical, verification, error-recovery, and synthesis turns while keeping routine exploration in context."
+              loading="lazy">
+          </div>
+          <p class="figure-scroll-hint">Scroll horizontally to inspect the full diagram <span aria-hidden="true">↔</span></p>
+        </figure>
+
+        <div class="training-columns">
+          <p>
+            <strong>Key-step supervision.</strong> Long-horizon trajectories contain many routine exploration turns and status checks alongside a smaller set of decisive decisions. Applying a binary supervision mask concentrates cross-entropy loss on modeling choices, diagnostic verification checks, error recovery, and final evidence synthesis while keeping the full interaction history in context.
+          </p>
+          <p>
+            <strong>Cross-domain transfer.</strong> Scientific trajectories from multimodal literature and bioinformatics workspaces are combined with deep-research trajectories using autonomous context compression and verifiable coding/MLE trajectories to post-train Qwen3.8-27B—improving scientific investigation while lifting HLE (+4.0) and Frontier-CS (+3.2) over <span class="nowrap">AREX-2</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tables-section" id="evaluation" aria-labelledby="tables-title">
+      <div class="section-shell">
+        <header class="section-copy">
+          <div>
+            <p class="eyebrow">Detailed evaluation</p>
+            <h2 id="tables-title">Eight benchmarks,<br>27B parameters.</h2>
+          </div>
+          <p>
+            Complete comparison against closed-weight frontier models, open-weight models up to 2.8T total parameters, and prior AREX releases across scientific research, deep web research, algorithmic programming, and machine learning engineering.
+          </p>
+        </header>
+
+        <div class="table-tabs-bar" role="tablist" aria-label="Benchmark category tables">
+          <button class="table-tab" type="button" role="tab" id="tab-science"
+            data-table-tab="science" aria-controls="panel-science" aria-selected="true" tabindex="0">
+            Scientific Research
+          </button>
+          <button class="table-tab" type="button" role="tab" id="tab-deep"
+            data-table-tab="deep" aria-controls="panel-deep" aria-selected="false" tabindex="-1">
+            Deep Research
+          </button>
+          <button class="table-tab" type="button" role="tab" id="tab-coding"
+            data-table-tab="coding" aria-controls="panel-coding" aria-selected="false" tabindex="-1">
+            Coding &amp; ML Engineering
+          </button>
+        </div>
+
+        <div class="table-panel is-active" id="panel-science" data-table-panel="science"
+          role="tabpanel" aria-labelledby="tab-science">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Total Params</th>
+                <th scope="col">LABBench2 (2,540)</th>
+                <th scope="col">BioMystery Easy (73)</th>
+                <th scope="col">BioMystery Hard (17)</th>
+                <th scope="col">BioMystery All (90)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="6">Closed-Weight Models</td></tr>
+              <tr><td>Qwen4-Max</td><td>2.4T</td><td>74.9</td><td>89.0</td><td class="is-best">41.2</td><td class="is-best">80.0</td></tr>
+              <tr><td>Gemini 4 Neon</td><td>—</td><td>74.0</td><td class="is-best">91.8</td><td>23.5</td><td>78.9</td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>—</td><td>74.0</td><td>79.5</td><td>23.5</td><td>68.9</td></tr>
+              <tr><td>Gemini 4 Hydrogen</td><td>—</td><td>73.0</td><td>79.5</td><td class="is-best">41.2</td><td>72.2</td></tr>
+              <tr><td>GPT-6.1 Terra</td><td>—</td><td>73.0</td><td>72.6</td><td>35.3</td><td>65.6</td></tr>
+              <tr><td>Claude Opus 5.5</td><td>—</td><td>71.1</td><td>78.1</td><td>29.4</td><td>68.9</td></tr>
+              <tr><td>Claude Sonnet 5.5</td><td>—</td><td>71.0</td><td>74.0</td><td>29.4</td><td>65.6</td></tr>
+              <tr><td>GPT-5.6 Sol</td><td>—</td><td>—</td><td>80.8</td><td>29.4</td><td>71.1<sup>†</sup></td></tr>
+              <tr><td>GPT-5.5</td><td>—</td><td>—</td><td>76.7</td><td>23.5</td><td>66.7<sup>‡</sup></td></tr>
+              <tr><td>Gemini-3.1-Pro</td><td>—</td><td>—</td><td>67.6</td><td>27.5</td><td>60.0<sup>†</sup></td></tr>
+              <tr class="group-row"><td colspan="6">Open-Weight Models</td></tr>
+              <tr><td>Kimi-K3.1 Pro</td><td>2.8T</td><td class="is-best">77.1</td><td>86.3</td><td>29.4</td><td>75.6<sup>†</sup></td></tr>
+              <tr><td>Kimi-K3</td><td>2.8T</td><td>74.4</td><td>79.9</td><td class="is-best">41.2</td><td>72.6<sup>†</sup></td></tr>
+              <tr><td>MiniMax-M4</td><td>2.74T</td><td>—</td><td>77.2</td><td>27.5</td><td>67.8<sup>†</sup></td></tr>
+              <tr><td>Hy4-Preview</td><td>770B</td><td>—</td><td>76.3</td><td>39.2</td><td>69.3<sup>†</sup></td></tr>
+              <tr><td>DeepSeek-V4.1-Flash</td><td>748B</td><td>74.3</td><td>78.5</td><td>21.6</td><td>67.8<sup>†</sup></td></tr>
+              <tr><td>GLM-5.3-Flash</td><td>320B</td><td>67.2</td><td>71.2</td><td>11.8</td><td>60.0</td></tr>
+              <tr><td>MiMo-V2.6-Flash</td><td>309B</td><td>—</td><td>78.5</td><td>29.4</td><td>69.3<sup>†</sup></td></tr>
+              <tr><td>BigBang-V1</td><td>35B</td><td>—</td><td>57.5</td><td>15.7</td><td>49.6<sup>‡</sup></td></tr>
+              <tr class="highlight-row"><td>AREX-3</td><td>27B</td><td>76.1</td><td>83.6</td><td>29.4</td><td>73.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-panel" id="panel-deep" data-table-panel="deep"
+          role="tabpanel" aria-labelledby="tab-deep" hidden>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Total Params</th>
+                <th scope="col">BrowseComp</th>
+                <th scope="col">HLE</th>
+                <th scope="col">GAIA</th>
+                <th scope="col">DeepSearchQA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="6">Closed-Weight Models</td></tr>
+              <tr><td>Claude Opus 5</td><td>—</td><td>90.8</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>GPT-5.6 Sol</td><td>—</td><td>90.4</td><td>58.0<sup>*</sup></td><td>—</td><td>—</td></tr>
+              <tr><td>Claude Fable 5</td><td>—</td><td>88.0</td><td class="is-best">64.5<sup>*</sup></td><td>—</td><td>94.2</td></tr>
+              <tr><td>Gemini-3.1-Pro</td><td>—</td><td>85.9</td><td>51.4<sup>*</sup></td><td>80.6</td><td>93.3</td></tr>
+              <tr><td>GPT-6.2 Astra</td><td>—</td><td>85.6<sup>†</sup></td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>GPT-5.5</td><td>—</td><td>84.4</td><td>52.2<sup>*</sup></td><td>87.4</td><td>—</td></tr>
+              <tr><td>Claude Opus 4.8</td><td>—</td><td>84.3</td><td>57.9<sup>*</sup></td><td>—</td><td>93.1</td></tr>
+              <tr class="group-row"><td colspan="6">Open-Weight Models</td></tr>
+              <tr><td>Kimi-K3</td><td>2.8T</td><td class="is-best">91.2</td><td>56.0<sup>*</sup></td><td>—</td><td class="is-best">95.0</td></tr>
+              <tr><td>DeepSeek-V4-Pro</td><td>1.6T</td><td>83.4</td><td>48.2</td><td>71.1</td><td>88.7</td></tr>
+              <tr><td>Kimi-K2.6</td><td>1T</td><td>83.2</td><td>54.0<sup>*</sup></td><td>80.6</td><td>92.5</td></tr>
+              <tr><td>Hy4-Preview</td><td>770B</td><td>—</td><td>55.4</td><td>—</td><td>—</td></tr>
+              <tr><td>DeepSeek-V4.1-Flash</td><td>748B</td><td>80.3<sup>†</sup></td><td>57.1<sup>*†</sup></td><td>—</td><td>—</td></tr>
+              <tr><td>GLM-5.3</td><td>744B</td><td>81.0<sup>†</sup></td><td>62.5</td><td>—</td><td>—</td></tr>
+              <tr><td>Iris-pro</td><td>397B</td><td>88.6</td><td>56.4</td><td>—</td><td>92.9</td></tr>
+              <tr><td>XYZ-Aquila-mini</td><td>35B</td><td>78.8</td><td>51.1</td><td class="is-best">97.1</td><td>89.5</td></tr>
+              <tr><td>Iris-mini</td><td>35B</td><td>82.2</td><td>52.3</td><td>—</td><td>86.9</td></tr>
+              <tr><td>AREX-Base (2026.07)</td><td>122B</td><td>82.5</td><td>52.4</td><td>85.4</td><td>89.9</td></tr>
+              <tr><td>AREX-Turbo (2026.07)</td><td>4B</td><td>70.7</td><td>40.6</td><td>81.6</td><td>78.5</td></tr>
+              <tr><td>AREX-2 (2026.09)</td><td>27B</td><td>84.0</td><td>52.6</td><td>92.2</td><td>93.8</td></tr>
+              <tr class="highlight-row"><td>AREX-3</td><td>27B</td><td>85.7</td><td>56.6</td><td>93.2</td><td>94.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-panel" id="panel-coding" data-table-panel="coding"
+          role="tabpanel" aria-labelledby="tab-coding" hidden>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Total Params</th>
+                <th scope="col">Frontier-CS (188 Tasks)</th>
+                <th scope="col">MLE-Lite Any Medal (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="4">Closed-Weight Models</td></tr>
+              <tr><td>GPT-5.6 Sol</td><td>—</td><td class="is-best">76.4</td><td>72.7</td></tr>
+              <tr><td>Claude Opus 4.8</td><td>—</td><td>74.5</td><td>63.6</td></tr>
+              <tr><td>GPT-5.5</td><td>—</td><td>72.1</td><td>68.2</td></tr>
+              <tr><td>Gemini-3.1-Pro</td><td>—</td><td>68.9</td><td>—</td></tr>
+              <tr><td>Claude Opus 5</td><td>—</td><td>—</td><td>80.3<sup>†</sup></td></tr>
+              <tr><td>Gemini 3.7 Flash</td><td>—</td><td>—</td><td>77.3<sup>†</sup></td></tr>
+              <tr><td>GPT-6 Sol</td><td>—</td><td>—</td><td>72.7<sup>†</sup></td></tr>
+              <tr class="group-row"><td colspan="4">Open-Weight Models</td></tr>
+              <tr><td>Kimi-K3</td><td>2.8T</td><td>67.4<sup>⋄</sup></td><td>72.7</td></tr>
+              <tr><td>DeepSeek-V4-Pro</td><td>1.6T</td><td>44.7<sup>⋄</sup></td><td>54.5</td></tr>
+              <tr><td>DeepSeek-V4.1-Flash</td><td>748B</td><td>71.1<sup>⋄</sup></td><td>75.8<sup>⋄</sup></td></tr>
+              <tr><td>GLM-5.3</td><td>744B</td><td>—</td><td>77.3<sup>†</sup></td></tr>
+              <tr><td>GLM-5.3-Flash</td><td>320B</td><td>50.9<sup>⋄</sup></td><td>72.7<sup>⋄</sup></td></tr>
+              <tr><td>Naive-N0.5-Flash</td><td>309B</td><td>—</td><td>73.7</td></tr>
+              <tr><td>Qwen3.8-Flash-Next</td><td>125B</td><td>51.5<sup>⋄</sup></td><td>—</td></tr>
+              <tr><td>Frontis-MA1-35B</td><td>35B</td><td>—</td><td>71.2</td></tr>
+              <tr><td>BigBang-V1</td><td>35B</td><td>17.1<sup>⋄</sup></td><td>59.1</td></tr>
+              <tr><td>AREX-2 (2026.09)</td><td>27B</td><td>70.7</td><td class="is-best">81.8</td></tr>
+              <tr class="highlight-row"><td>AREX-3</td><td>27B</td><td>73.9</td><td class="is-best">81.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="table-footnote" id="table-footnote">
+          Scientific research accuracy (%). LABBench2 covers 2,540 instances across 19 splits (1,912 unique question IDs; up to 60 turns). BioMysteryBench covers 90 tasks (73 human-solvable Easy, 17 human-hard Hard; up to 120 steps). † Vals.ai BioMysteryBench leaderboard; ‡ BigBang report; unmarked rows are evaluated in our matched environments.
+        </p>
+      </div>
+    </section>
+
+    <section class="resources-section" id="explore" aria-labelledby="series-title">
+      <div class="section-shell">
+        <div class="lineage-block">
+          <p class="eyebrow">The AREX research series</p>
+          <h2 class="lineage-title" id="series-title">Three generations of test-time self-improvement.</h2>
+
+          <div class="lineage-ledger" role="list">
+            <div class="lineage-row is-current" role="listitem">
+              <span class="lineage-date">2026.12</span>
+              <div class="lineage-main">
+                <strong>AREX-3 <span class="lineage-scale">27B</span></strong>
+                <p>Endogenous self-verification and key-step supervision for open-ended scientific research without test-time environment feedback.</p>
+              </div>
+              <div class="lineage-links">
+                <span class="lineage-pending">Paper &amp; weights soon</span>
+                <a href="https://github.com/545999961/AREX" target="_blank" rel="noopener noreferrer">Eval Suite ↗</a>
+              </div>
+            </div>
+
+            <div class="lineage-row" role="listitem">
+              <span class="lineage-date">2026.09</span>
+              <div class="lineage-main">
+                <strong>AREX-2 <span class="lineage-scale">27B</span></strong>
+                <p>Long-horizon reflection learned from verifiable ML engineering and algorithmic programming trajectories, transferring zero-shot to deep research.</p>
+              </div>
+              <div class="lineage-links">
+                <a href="https://arxiv.org/abs/2609.38288" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+                <a href="https://huggingface.co/collections/BAAI/arex-2" target="_blank" rel="noopener noreferrer">Weights ↗</a>
+                <a href="./arex-2/">Site &amp; 5h Demo →</a>
+              </div>
+            </div>
+
+            <div class="lineage-row" role="listitem">
+              <span class="lineage-date">2026.07</span>
+              <div class="lineage-main">
+                <strong>AREX <span class="lineage-scale">122B-A10B &amp; 4B</span></strong>
+                <p>Recursive Self-Improvement (RSI) pairing constraint-wise verification with an autonomous context-update tool for multi-constraint deep research.</p>
+              </div>
+              <div class="lineage-links">
+                <a href="https://arxiv.org/abs/2607.21461" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+                <a href="https://huggingface.co/collections/BAAI/arex" target="_blank" rel="noopener noreferrer">Weights ↗</a>
+                <a href="https://vectorspacelab.github.io/arex-model/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resource-dock" id="models" aria-label="AREX models, unified evaluation repository, research app, and AREX-2 demo">
+          <a class="resource-card" href="https://huggingface.co/collections/BAAI/arex" target="_blank" rel="noopener noreferrer">
+            <span class="resource-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 3 7 4-7 4-7-4 7-4Z"/><path d="m5 12 7 4 7-4M5 17l7 4 7-4"/></svg>
+            </span>
+            <span class="resource-copy">
+              <small>Hugging Face · BAAI Collection</small>
+              <strong>AREX Model Collection</strong>
+              <span>Explore released AREX and AREX-2 open-weight checkpoints; AREX-3 27B weights will be published here upon release.</span>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="resource-card" href="https://github.com/545999961/AREX" target="_blank" rel="noopener noreferrer">
+            <span class="resource-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg>
+            </span>
+            <span class="resource-copy">
+              <small>Code &amp; Reproducible Harnesses</small>
+              <strong>Unified Evaluation Repository</strong>
+              <span>Model-agnostic runners and dataset contracts for LABBench2, BioMysteryBench, Deep Research, Frontier-CS, and MLE-Lite.</span>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="resource-card" href="https://arex-research.com" target="_blank" rel="noopener noreferrer">
+            <span class="resource-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <span class="resource-copy">
+              <small>Online Research Agent</small>
+              <strong>AREX Research App</strong>
+              <span>Experience interactive long-horizon deep research online at arex-research.com.</span>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="resource-card" href="./arex-2/#demo">
+            <span class="resource-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4V8Z"/></svg>
+            </span>
+            <span class="resource-copy">
+              <small>Archived Site &amp; Recorded Run</small>
+              <strong>AREX-2 &amp; 5-Hour Coding Demo</strong>
+              <span>Visit the AREX-2 project page and replay five hours of iterative optimization on Frontier-CS 164.</span>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>AREX-3</span>
+    <span>Beijing Academy of Artificial Intelligence</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
