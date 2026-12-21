@@ -2,20 +2,26 @@
   <img src="assets/arex-official.png" alt="AREX" width="340">
   <p><strong>面向科学研究、深度研究与工程的自进化长程智能体</strong></p>
   <p>AREX Team · 北京智源人工智能研究院（BAAI）</p>
-  <p><a href="https://arex-research.com">在线应用</a> &nbsp;|&nbsp; <a href="README.md">English</a></p>
+  <p>
+    <a href="https://vectorspacelab.github.io/AREX/"><img src="https://img.shields.io/badge/Website-AREX--3-0F766E" alt="AREX-3 项目主页"></a>
+    <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/Models-Hugging%20Face-FFD21E?logo=huggingface&logoColor=111827" alt="Hugging Face 模型"></a>
+    <a href="#版本发布"><img src="https://img.shields.io/badge/Papers-arXiv-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 论文"></a>
+    <a href="https://arex-research.com"><img src="https://img.shields.io/badge/App-arex--research.com-1E3A8A" alt="AREX 在线应用"></a>
+  </p>
+  <p><a href="README.md">English</a></p>
 </div>
 
 AREX 是北京智源人工智能研究院研发的自进化长程智能体系列，致力于让模型在测试时通过验证中间结果、反思反馈并多轮迭代改进答案。历经 **AREX**、**AREX-2** 与 **AREX-3** 三代演进，该范式已从多约束深度网络研究拓展至可验证的算法编程与机器学习工程，并进一步延伸至开放式科学研究场景。
 
-本仓库提供 AREX 系列论文涉及的全部八项评测基准的统一配置与可复现评测代码：`LABBench2`、`BioMysteryBench`、`BrowseComp`、`HLE`、`GAIA`、`DeepSearch-QA`、`Frontier-CS` 与 `MLE-bench Lite`。
+本仓库提供 AREX 系列论文涉及的全部八项评测基准的统一配置、可复现评测代码与项目主页（`assets/site/`）：`LABBench2`、`BioMysteryBench`、`BrowseComp`、`HLE`、`GAIA`、`DeepSearch-QA`、`Frontier-CS` 与 `MLE-bench Lite`。
 
 ## 版本发布
 
 | 模型版本 | 发布时间 | 参数规模 | 核心方向 | 论文 | 模型权重 | 项目主页 |
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: |
-| **AREX-3** | 2026.12 | 27B | 面向开放式科学研究的内生自验证 | — | [Hugging Face](https://huggingface.co/collections/BAAI/arex-3) | — |
-| **AREX-2** | 2026.09 | 27B | 面向算法编程、MLE 与深度研究的长程反思 | [arXiv](https://arxiv.org/abs/2609.38288) | [Hugging Face](https://huggingface.co/collections/BAAI/arex-2) | [主页](https://vectorspacelab.github.io/AREX-2/) |
-| **AREX** | 2026.07 | 122B-A10B / 4B | 面向多约束深度研究的递归自进化 | [arXiv](https://arxiv.org/abs/2607.21461) | [Hugging Face](https://huggingface.co/collections/BAAI/arex) | [主页](https://vectorspacelab.github.io/arex-model/) |
+| **AREX-3** | 2026.12 | 27B | 面向开放式科学研究的内生自验证 | *即将发布* | <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/HF-AREX--3-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-3 Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/AREX/) |
+| **AREX-2** | 2026.09 | 27B | 面向算法编程、MLE 与深度研究的长程反思 | <a href="https://arxiv.org/abs/2609.38288"><img src="https://img.shields.io/badge/arXiv-2609.38288-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2609.38288" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex-2"><img src="https://img.shields.io/badge/HF-AREX--2-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-2 Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/AREX/arex-2/) |
+| **AREX** | 2026.07 | 122B-A10B / 4B | 面向多约束深度研究的递归自进化 | <a href="https://arxiv.org/abs/2607.21461"><img src="https://img.shields.io/badge/arXiv-2607.21461-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2607.21461" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex"><img src="https://img.shields.io/badge/HF-AREX-FFD21E?logo=huggingface&logoColor=111827" alt="AREX Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/arex-model/) |
 
 ## 评测结果
 
@@ -51,7 +57,7 @@ evaluation/   各方向评测器实现（labbench2、biomystery、research、fro
 data/         数据集契约、分层评测清单、Prompt 及自动下载配方
 scripts/      环境变量模板（configs/model.env.example）与分方向快捷启动脚本
 docs/         中英文详细评测参数配置与计分规范
-assets/       三代模型矢量结果图（PDF/SVG）、Logo 与静态展示页
+assets/       三代模型矢量结果图（PDF/SVG）、Logo 与静态项目主页（AREX-3 & AREX-2）
 ```
 
 评测题库文件、生信 Conda 环境、API 凭据及运行产物均保留在 Git 之外。
@@ -150,7 +156,7 @@ MLE_BENCH=$HOME/mle-bench bash scripts/mle/grade.sh runs/<run-dir> leaf-classifi
   author      = {{AREX Team}},
   institution = {Beijing Academy of Artificial Intelligence (BAAI)},
   year        = {2026},
-  url         = {https://huggingface.co/collections/BAAI/arex-3}
+  url         = {https://vectorspacelab.github.io/AREX/}
 }
 
 @article{qian2026arex2,

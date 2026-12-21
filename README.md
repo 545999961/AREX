@@ -2,20 +2,26 @@
   <img src="assets/arex-official.png" alt="AREX" width="340">
   <p><strong>Self-Improving Long-Horizon Agents for Research and Engineering</strong></p>
   <p>AREX Team · Beijing Academy of Artificial Intelligence (BAAI)</p>
-  <p><a href="https://arex-research.com">Research App</a> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
+  <p>
+    <a href="https://vectorspacelab.github.io/AREX/"><img src="https://img.shields.io/badge/Website-AREX--3-0F766E" alt="AREX-3 Project Website"></a>
+    <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/Models-Hugging%20Face-FFD21E?logo=huggingface&logoColor=111827" alt="Models on Hugging Face"></a>
+    <a href="#releases"><img src="https://img.shields.io/badge/Papers-arXiv-B31B1B?logo=arxiv&logoColor=white" alt="Papers on arXiv"></a>
+    <a href="https://arex-research.com"><img src="https://img.shields.io/badge/App-arex--research.com-1E3A8A" alt="AREX Research App"></a>
+  </p>
+  <p><a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 AREX is a series of long-horizon language agents that improve their solutions at test time by verifying intermediate states, reflecting on feedback, and refining their trajectory over multiple rounds. Across three releases—**AREX**, **AREX-2**, and **AREX-3**—this paradigm has expanded from multi-constraint web research to verifiable coding and machine learning engineering, and further to open-ended scientific research.
 
-This repository hosts the unified evaluation suite and dataset contracts for all eight benchmarks reported across the AREX papers: `LABBench2`, `BioMysteryBench`, `BrowseComp`, `HLE`, `GAIA`, `DeepSearch-QA`, `Frontier-CS`, and `MLE-bench Lite`.
+This repository hosts the unified evaluation suite, dataset contracts, and project website (`assets/site/`) for all eight benchmarks reported across the AREX papers: `LABBench2`, `BioMysteryBench`, `BrowseComp`, `HLE`, `GAIA`, `DeepSearch-QA`, `Frontier-CS`, and `MLE-bench Lite`.
 
 ## Releases
 
 | Model | Date | Parameters | Core Focus | Paper | Weights | Website |
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: |
-| **AREX-3** | 2026.12 | 27B | Endogenous self-verification for scientific research | — | [Hugging Face](https://huggingface.co/collections/BAAI/arex-3) | — |
-| **AREX-2** | 2026.09 | 27B | Long-horizon reflection in coding, MLE, and deep research | [arXiv](https://arxiv.org/abs/2609.38288) | [Hugging Face](https://huggingface.co/collections/BAAI/arex-2) | [Page](https://vectorspacelab.github.io/AREX-2/) |
-| **AREX** | 2026.07 | 122B-A10B / 4B | Recursive self-improvement for multi-constraint deep research | [arXiv](https://arxiv.org/abs/2607.21461) | [Hugging Face](https://huggingface.co/collections/BAAI/arex) | [Page](https://vectorspacelab.github.io/arex-model/) |
+| **AREX-3** | 2026.12 | 27B | Endogenous self-verification for scientific research | *Coming soon* | <a href="https://huggingface.co/collections/BAAI/arex-3"><img src="https://img.shields.io/badge/HF-AREX--3-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-3 on Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/AREX/) |
+| **AREX-2** | 2026.09 | 27B | Long-horizon reflection in coding, MLE, and deep research | <a href="https://arxiv.org/abs/2609.38288"><img src="https://img.shields.io/badge/arXiv-2609.38288-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2609.38288" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex-2"><img src="https://img.shields.io/badge/HF-AREX--2-FFD21E?logo=huggingface&logoColor=111827" alt="AREX-2 on Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/AREX/arex-2/) |
+| **AREX** | 2026.07 | 122B-A10B / 4B | Recursive self-improvement for multi-constraint deep research | <a href="https://arxiv.org/abs/2607.21461"><img src="https://img.shields.io/badge/arXiv-2607.21461-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2607.21461" height="20"></a> | <a href="https://huggingface.co/collections/BAAI/arex"><img src="https://img.shields.io/badge/HF-AREX-FFD21E?logo=huggingface&logoColor=111827" alt="AREX on Hugging Face" height="20"></a> | [Website](https://vectorspacelab.github.io/arex-model/) |
 
 ## Benchmark Results
 
@@ -51,7 +57,7 @@ evaluation/   Track evaluators (labbench2, biomystery, research, frontier, mle) 
 data/         Dataset contracts, stratified manifests, prompts, and download catalog
 scripts/      Environment template (configs/model.env.example) and per-track launch wrappers
 docs/         Detailed English and Chinese configuration and scoring specifications
-assets/       Vector benchmark figures (PDF/SVG), logos, and static project page
+assets/       Vector benchmark figures (PDF/SVG), logos, and static project sites (AREX-3 & AREX-2)
 ```
 
 Benchmark files, Conda runtime environments, credentials, and evaluation outputs stay outside Git.
@@ -150,7 +156,7 @@ MLE_BENCH=$HOME/mle-bench bash scripts/mle/grade.sh runs/<run-dir> leaf-classifi
   author      = {{AREX Team}},
   institution = {Beijing Academy of Artificial Intelligence (BAAI)},
   year        = {2026},
-  url         = {https://huggingface.co/collections/BAAI/arex-3}
+  url         = {https://vectorspacelab.github.io/AREX/}
 }
 
 @article{qian2026arex2,
