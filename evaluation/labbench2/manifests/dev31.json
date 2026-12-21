@@ -1,0 +1,175 @@
+{
+  "schema_version": "labbench2_fixed_stratified_sample_v1",
+  "seed": "labbench2-dev31-source-and-question-disjoint-v2",
+  "combos": {
+    "cloning/file": {
+      "ids": [
+        "21e4def0-1c9f-4628-8724-81db65cdb7f8"
+      ],
+      "count": 1,
+      "execute": false
+    },
+    "cloning/inject": {
+      "ids": [
+        "21e4def0-1c9f-4628-8724-81db65cdb7f8"
+      ],
+      "count": 1,
+      "execute": false
+    },
+    "cloning/retrieve": {
+      "ids": [
+        "21e4def0-1c9f-4628-8724-81db65cdb7f8"
+      ],
+      "count": 1,
+      "execute": false
+    },
+    "dbqa2/inject": {
+      "ids": [
+        "165bec9f-ff19-4b66-8970-f76b5f501062",
+        "495aa4d1-576d-4553-9bf5-2ba84ca3e47b",
+        "73dbe2d6-8fc1-498e-a4bd-f3474a90ee4b"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "figqa2-img/file": {
+      "ids": [
+        "19d3b96c-3b53-44b6-bcaa-7021b22eb31d-img"
+      ],
+      "count": 1,
+      "execute": true
+    },
+    "figqa2-pdf/file": {
+      "ids": [
+        "13ad1153-33c0-48c3-8e5c-d47688280aaa-pdf"
+      ],
+      "count": 1,
+      "execute": true
+    },
+    "figqa2/inject": {
+      "ids": [
+        "dad00259-ca31-41a7-aeba-f8e6e577b1d8"
+      ],
+      "count": 1,
+      "execute": true
+    },
+    "litqa3/inject": {
+      "ids": [
+        "a214f5f8-0de8-43cf-82e0-7930003e4a0c",
+        "636d8e29-93f1-481f-b663-d9e107d1c31a",
+        "c103528d-8306-404e-b8b5-8b476970656b"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "patentqa/inject": {
+      "ids": [
+        "d121e564-e6e5-491d-a0fb-320644f6a034",
+        "bfca52db-cedd-4d91-94d2-afe4bebbf017",
+        "e70150b1-a363-4dbe-9f0c-6b61b3e2ec0d"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "protocolqa2/file": {
+      "ids": [
+        "cc43b1fa-e1c9-41ff-935b-4187ca5bd2ca",
+        "51a89cd6-6b54-450d-a5c9-4d566f7c1639",
+        "ae7cfabe-6eb1-471c-9d7b-acdf876b6072"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "seqqa2/file": {
+      "ids": [
+        "fe658474-7925-4a51-b0d0-25d05a63197d",
+        "92a0ef7c-5610-4daf-9b29-8f98319ef9bf",
+        "579d9625-7cd7-470a-a4d4-294d66e08bea"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "seqqa2/inject": {
+      "ids": [
+        "8712b0f8-4d8b-415d-8d64-97444fdb021f",
+        "8bd278ea-c921-4b32-ba6a-3b661eb6c346",
+        "130ee7f2-41fd-4093-8cfd-588b27bec2ff"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "seqqa2/retrieve": {
+      "ids": [
+        "2d88d375-ae38-4e69-b019-18b9db679464",
+        "fec8d128-148b-4ca5-ae2f-8dc057ed8cb7",
+        "6af04edb-fc8f-4a89-a9c9-1207895189d8"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "sourcequality/file": {
+      "ids": [
+        "148788fb-f61d-4bfb-9649-c3a0486f0222",
+        "31351e52-532a-4963-88ba-d350abd1fc65",
+        "965a32e5-bbd7-421e-b570-f23b36002d7b"
+      ],
+      "count": 3,
+      "execute": true
+    },
+    "suppqa2/inject": {
+      "ids": [
+        "b0a29c15-743a-4d9e-bcc6-18a9531aa99d",
+        "63de46fd-64ae-48bd-900c-2fa40bcf445e"
+      ],
+      "count": 2,
+      "execute": true
+    },
+    "tableqa2-img/file": {
+      "ids": [
+        "0f2e990b-0c95-4c1f-90ec-05f676c9b820-img"
+      ],
+      "count": 1,
+      "execute": false
+    },
+    "tableqa2-pdf/file": {
+      "ids": [
+        "fee495e7-6a27-44db-b0d9-dd743689ba78-pdf"
+      ],
+      "count": 1,
+      "execute": false
+    },
+    "tableqa2/inject": {
+      "ids": [
+        "c4b26a72-3414-4340-a391-d35a05638cd2"
+      ],
+      "count": 1,
+      "execute": false
+    },
+    "trialqa/inject": {
+      "ids": [
+        "0843e63a-0cf1-41bb-9ed3-da6b17623477",
+        "b460d8d7-7852-4fdc-bfe1-72d67141c392"
+      ],
+      "count": 2,
+      "execute": true
+    }
+  },
+  "active_combos": [
+    "dbqa2/inject",
+    "figqa2-img/file",
+    "figqa2-pdf/file",
+    "figqa2/inject",
+    "litqa3/inject",
+    "patentqa/inject",
+    "protocolqa2/file",
+    "seqqa2/file",
+    "seqqa2/inject",
+    "seqqa2/retrieve",
+    "sourcequality/file",
+    "suppqa2/inject",
+    "trialqa/inject"
+  ],
+  "planned_cases": 31,
+  "split": "checkpoint_selection_development",
+  "disabled_strata_are_not_executed": true
+}

@@ -1,0 +1,686 @@
+{
+  "schema_version": "labbench2_fixed_stratified_sample_v1",
+  "generated_at": "2026-10-21T09:27:35.742680+00:00",
+  "seed": "labbench2-fixed-stratified-pilot20-v1",
+  "dataset": {
+    "sha256": "84c983626060a8830f85b47bf2fcef2e83eda429439fc42f527b64ecdccd96fe",
+    "row_count": 1912,
+    "hf_dataset": "EdisonScientific/labbench2"
+  },
+  "design": {
+    "name": "labbench2_fixed_stratified_pilot20_v1",
+    "official_combo_count": 19,
+    "planned_cases": 362,
+    "selection": "SHA-256 stable ranking; no replacement",
+    "pairing": {
+      "cloning": {
+        "policy": "same exact 14 IDs in file, inject, and retrieve",
+        "paired_count": 14
+      },
+      "figqa2": {
+        "policy": "same 20 base/source IDs across inject, image, and PDF",
+        "paired_count": 20,
+        "base_ids": [
+          "7180413b-62e4-4999-af2a-5cfe5062d885",
+          "be719e67-f32e-42b3-8130-46781e08ca57",
+          "095efb64-9000-41a3-a62e-a0cff746eba6",
+          "68d516c6-c9fb-4c3d-bc0c-671beca3e5f3",
+          "56fd45f5-17b0-47ff-a116-2002f8e12c31",
+          "d1cd717b-739d-42d8-86f3-665b3597a048",
+          "aee999ee-a4a7-49c3-b907-b364bf953a6c",
+          "f76c9c2d-946f-4b7c-ace2-97c39a99fbe3",
+          "ef60a443-0c70-4b9e-b688-69909fd364d7",
+          "d6083aa8-49c1-4a6a-995b-0bef3297c8d7",
+          "925111fb-c3d3-483a-9976-dc203e756a7a",
+          "f10905f1-dfc6-4378-b6f5-18663eef43f6",
+          "0c0624c9-bd5f-443e-9878-470a138feffb",
+          "73081978-3355-49a8-943f-2539ba3bc55a",
+          "379a89bb-6755-450e-b62d-ac8cdccf8d71",
+          "d01821fe-1806-42b2-89ec-2a872bbd8723",
+          "ab91fb6b-01b5-405b-89b3-c4e1d207b166",
+          "4bbdabcd-920c-4e1a-b11b-eb948603a1d3",
+          "81f6d746-b70f-4f63-86b7-1e7517968fe2",
+          "9764525a-b320-4d00-b633-c49f20c41a06"
+        ]
+      },
+      "tableqa2": {
+        "policy": "same 20 base/source IDs across inject, image, and PDF",
+        "paired_count": 20,
+        "base_ids": [
+          "67c9762e-ec69-4a9e-9ca6-ccee529a7eeb",
+          "8e23d95a-7fa5-4161-9bbe-bc818f9bd36b",
+          "76ca7dac-cd92-40e2-b560-7be031893c50",
+          "d42754c2-00b9-4bdd-9718-cd7889eb5b02",
+          "2cb887ba-3e09-4072-aff5-d75213b8c737",
+          "0830bc42-85ca-4754-b96c-95aa284c28ec",
+          "b3677112-9d69-4ae8-a2ec-1fc555c62db4",
+          "7e962a59-91c7-4dcc-b47d-5ceb58a0ebaf",
+          "7bcd3050-dc20-4c92-bbef-8cdd7505aaa7",
+          "a728a944-5a7d-4a5d-9ac0-5b01bf7937e4",
+          "7edc58e2-f337-46fb-ac7f-527c94fcfece",
+          "715546bb-a4ae-4b0c-b5d1-9f57ce396061",
+          "9a1c87ef-86e1-4e8f-a642-89e4f23aba47",
+          "e18312ba-94ac-454b-93d8-3301c23756de",
+          "dd6c8a66-8c76-4f5c-8939-f62a6fe35bea",
+          "a49760fd-2eac-4b27-b6d0-5584a5237921",
+          "f5846dae-8784-4866-9601-d989bea64f1f",
+          "0952b766-6ea3-40b5-8652-8f2d29167a91",
+          "c21580ab-7d24-4531-8c3b-3ccce8a0c661",
+          "720a21c0-4e81-419b-861b-e2f3fbc98a18"
+        ]
+      },
+      "seqqa2": {
+        "policy": "file/inject: one per all 20 subtypes; retrieve: two per ten supported subtypes, including one shared item per supported subtype",
+        "file_inject_exact_id_overlap": 20,
+        "retrieve_with_file_inject_exact_id_overlap": 10
+      }
+    }
+  },
+  "combos": {
+    "cloning/file": {
+      "tag": "cloning",
+      "mode": "file",
+      "count": 14,
+      "ids": [
+        "21e4def0-1c9f-4628-8724-81db65cdb7f8",
+        "4fb34135-1416-4b17-8bb9-c3a4dd3a2da7",
+        "5cf2e092-6ca5-447b-8860-c23fd9c3a9a7",
+        "0a4f4de7-0821-40d0-9bbb-2ea22670186e",
+        "61e4b666-1ee5-4046-b304-d57e183c8593",
+        "3a6704ab-70b0-4b2d-a039-5fab5a1a33cc",
+        "ad7daee9-2b65-43dc-906b-42ecb07f58b1",
+        "a4bf037c-2477-4cca-9ca3-12c5ee63c44f",
+        "fb8fc27d-592a-40e8-a65f-9e1a60b7a708",
+        "ae62bcdb-197b-4815-991f-cb7a9c151ff6",
+        "31d22b22-0d48-41a4-88ed-b46ff451be52",
+        "5e7bf2b5-5d04-48c6-83d4-38d97ea8542c",
+        "dff28bd4-89ea-401e-a3c1-ce8733512b79",
+        "bc918101-32f3-4cba-a435-110093600f24"
+      ],
+      "strata": {
+        "gibson": 6,
+        "golden-gate": 4,
+        "restriction-ligation": 4
+      }
+    },
+    "cloning/inject": {
+      "tag": "cloning",
+      "mode": "inject",
+      "count": 14,
+      "ids": [
+        "21e4def0-1c9f-4628-8724-81db65cdb7f8",
+        "4fb34135-1416-4b17-8bb9-c3a4dd3a2da7",
+        "5cf2e092-6ca5-447b-8860-c23fd9c3a9a7",
+        "0a4f4de7-0821-40d0-9bbb-2ea22670186e",
+        "61e4b666-1ee5-4046-b304-d57e183c8593",
+        "3a6704ab-70b0-4b2d-a039-5fab5a1a33cc",
+        "ad7daee9-2b65-43dc-906b-42ecb07f58b1",
+        "a4bf037c-2477-4cca-9ca3-12c5ee63c44f",
+        "fb8fc27d-592a-40e8-a65f-9e1a60b7a708",
+        "ae62bcdb-197b-4815-991f-cb7a9c151ff6",
+        "31d22b22-0d48-41a4-88ed-b46ff451be52",
+        "5e7bf2b5-5d04-48c6-83d4-38d97ea8542c",
+        "dff28bd4-89ea-401e-a3c1-ce8733512b79",
+        "bc918101-32f3-4cba-a435-110093600f24"
+      ],
+      "strata": {
+        "gibson": 6,
+        "golden-gate": 4,
+        "restriction-ligation": 4
+      }
+    },
+    "cloning/retrieve": {
+      "tag": "cloning",
+      "mode": "retrieve",
+      "count": 14,
+      "ids": [
+        "21e4def0-1c9f-4628-8724-81db65cdb7f8",
+        "4fb34135-1416-4b17-8bb9-c3a4dd3a2da7",
+        "5cf2e092-6ca5-447b-8860-c23fd9c3a9a7",
+        "0a4f4de7-0821-40d0-9bbb-2ea22670186e",
+        "61e4b666-1ee5-4046-b304-d57e183c8593",
+        "3a6704ab-70b0-4b2d-a039-5fab5a1a33cc",
+        "ad7daee9-2b65-43dc-906b-42ecb07f58b1",
+        "a4bf037c-2477-4cca-9ca3-12c5ee63c44f",
+        "fb8fc27d-592a-40e8-a65f-9e1a60b7a708",
+        "ae62bcdb-197b-4815-991f-cb7a9c151ff6",
+        "31d22b22-0d48-41a4-88ed-b46ff451be52",
+        "5e7bf2b5-5d04-48c6-83d4-38d97ea8542c",
+        "dff28bd4-89ea-401e-a3c1-ce8733512b79",
+        "bc918101-32f3-4cba-a435-110093600f24"
+      ],
+      "strata": {
+        "gibson": 6,
+        "golden-gate": 4,
+        "restriction-ligation": 4
+      }
+    },
+    "dbqa2/inject": {
+      "tag": "dbqa2",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "350e5a48-7183-45b2-9239-0b08caa09bd6",
+        "adb1bbec-7dee-4016-8502-924da254584d",
+        "1869b072-7b91-4e79-8520-44678a233471",
+        "91f799a5-d9a8-4fc8-8939-1634b96f2ffc",
+        "02caca9e-2ea6-4de9-84bf-0551a06be574",
+        "467bbee3-7826-4c47-803c-53acac45fd80",
+        "684e36e2-f424-4436-bd73-1485fc38f833",
+        "e6f06d11-f70e-486c-8889-e2f6aaa7ecc2",
+        "a1dae0d3-53c6-4d56-9e39-625cc1d32fa9",
+        "74250c41-dc1c-45f0-88f3-038717a1a564",
+        "6398658e-c71c-469a-b272-e88a0150cea7",
+        "1f4a6297-4c1d-4fba-b346-ea9148a929e8",
+        "cdd304a8-3c8d-4419-b58c-ec452730a4fd",
+        "6645ddb6-0898-419f-8142-6527356c9c5a",
+        "48ef0c9a-8289-4f4b-b5a2-c6a399afe131",
+        "ebb7849c-de54-4379-adf6-aca78be56642",
+        "9c96c0f5-b4fd-424f-84ff-1389a6375727",
+        "4bca7739-2f62-4be5-a2a5-2c309e82e612",
+        "9151938f-5d72-42cc-8598-f5b837e3a844",
+        "d8ac1792-ee1e-49dc-9d7e-b640e975d32a"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    },
+    "figqa2-img/file": {
+      "tag": "figqa2-img",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "7180413b-62e4-4999-af2a-5cfe5062d885-img",
+        "be719e67-f32e-42b3-8130-46781e08ca57-img",
+        "095efb64-9000-41a3-a62e-a0cff746eba6-img",
+        "68d516c6-c9fb-4c3d-bc0c-671beca3e5f3-img",
+        "56fd45f5-17b0-47ff-a116-2002f8e12c31-img",
+        "d1cd717b-739d-42d8-86f3-665b3597a048-img",
+        "aee999ee-a4a7-49c3-b907-b364bf953a6c-img",
+        "f76c9c2d-946f-4b7c-ace2-97c39a99fbe3-img",
+        "ef60a443-0c70-4b9e-b688-69909fd364d7-img",
+        "d6083aa8-49c1-4a6a-995b-0bef3297c8d7-img",
+        "925111fb-c3d3-483a-9976-dc203e756a7a-img",
+        "f10905f1-dfc6-4378-b6f5-18663eef43f6-img",
+        "0c0624c9-bd5f-443e-9878-470a138feffb-img",
+        "73081978-3355-49a8-943f-2539ba3bc55a-img",
+        "379a89bb-6755-450e-b62d-ac8cdccf8d71-img",
+        "d01821fe-1806-42b2-89ec-2a872bbd8723-img",
+        "ab91fb6b-01b5-405b-89b3-c4e1d207b166-img",
+        "4bbdabcd-920c-4e1a-b11b-eb948603a1d3-img",
+        "81f6d746-b70f-4f63-86b7-1e7517968fe2-img",
+        "9764525a-b320-4d00-b633-c49f20c41a06-img"
+      ],
+      "strata": {
+        "paired_source_group": 20
+      }
+    },
+    "figqa2-pdf/file": {
+      "tag": "figqa2-pdf",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "7180413b-62e4-4999-af2a-5cfe5062d885-pdf",
+        "be719e67-f32e-42b3-8130-46781e08ca57-pdf",
+        "095efb64-9000-41a3-a62e-a0cff746eba6-pdf",
+        "68d516c6-c9fb-4c3d-bc0c-671beca3e5f3-pdf",
+        "56fd45f5-17b0-47ff-a116-2002f8e12c31-pdf",
+        "d1cd717b-739d-42d8-86f3-665b3597a048-pdf",
+        "aee999ee-a4a7-49c3-b907-b364bf953a6c-pdf",
+        "f76c9c2d-946f-4b7c-ace2-97c39a99fbe3-pdf",
+        "ef60a443-0c70-4b9e-b688-69909fd364d7-pdf",
+        "d6083aa8-49c1-4a6a-995b-0bef3297c8d7-pdf",
+        "925111fb-c3d3-483a-9976-dc203e756a7a-pdf",
+        "f10905f1-dfc6-4378-b6f5-18663eef43f6-pdf",
+        "0c0624c9-bd5f-443e-9878-470a138feffb-pdf",
+        "73081978-3355-49a8-943f-2539ba3bc55a-pdf",
+        "379a89bb-6755-450e-b62d-ac8cdccf8d71-pdf",
+        "d01821fe-1806-42b2-89ec-2a872bbd8723-pdf",
+        "ab91fb6b-01b5-405b-89b3-c4e1d207b166-pdf",
+        "4bbdabcd-920c-4e1a-b11b-eb948603a1d3-pdf",
+        "81f6d746-b70f-4f63-86b7-1e7517968fe2-pdf",
+        "9764525a-b320-4d00-b633-c49f20c41a06-pdf"
+      ],
+      "strata": {
+        "paired_source_group": 20
+      }
+    },
+    "figqa2/inject": {
+      "tag": "figqa2",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "7180413b-62e4-4999-af2a-5cfe5062d885",
+        "be719e67-f32e-42b3-8130-46781e08ca57",
+        "095efb64-9000-41a3-a62e-a0cff746eba6",
+        "68d516c6-c9fb-4c3d-bc0c-671beca3e5f3",
+        "56fd45f5-17b0-47ff-a116-2002f8e12c31",
+        "d1cd717b-739d-42d8-86f3-665b3597a048",
+        "aee999ee-a4a7-49c3-b907-b364bf953a6c",
+        "f76c9c2d-946f-4b7c-ace2-97c39a99fbe3",
+        "ef60a443-0c70-4b9e-b688-69909fd364d7",
+        "d6083aa8-49c1-4a6a-995b-0bef3297c8d7",
+        "925111fb-c3d3-483a-9976-dc203e756a7a",
+        "f10905f1-dfc6-4378-b6f5-18663eef43f6",
+        "0c0624c9-bd5f-443e-9878-470a138feffb",
+        "73081978-3355-49a8-943f-2539ba3bc55a",
+        "379a89bb-6755-450e-b62d-ac8cdccf8d71",
+        "d01821fe-1806-42b2-89ec-2a872bbd8723",
+        "ab91fb6b-01b5-405b-89b3-c4e1d207b166",
+        "4bbdabcd-920c-4e1a-b11b-eb948603a1d3",
+        "81f6d746-b70f-4f63-86b7-1e7517968fe2",
+        "9764525a-b320-4d00-b633-c49f20c41a06"
+      ],
+      "strata": {
+        "paired_source_group": 20
+      }
+    },
+    "litqa3/inject": {
+      "tag": "litqa3",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "a0bce8f5-49d6-4dff-bedf-006facde1869",
+        "3df63bd6-d20e-4163-97c4-b92e5eb9efbe",
+        "97523a18-6903-4da3-8acd-caff8a05b4c0",
+        "75652d60-f906-43db-9098-c9025be8e3e7",
+        "ecfd6f82-a1f3-431d-827e-ef3edc799e83",
+        "17ce016c-a5f8-4943-b5bc-3b8489419c14",
+        "02d03fe1-0b86-4019-809c-c5d3bd2e5104",
+        "abb8a6e6-9c7e-4d5e-84fd-ccd1782ba817",
+        "39129e1c-096f-4414-bf4f-37fadbbe364c",
+        "cd6b30b4-d8ac-44f7-a94e-32ddbb0f61f5",
+        "a68dc214-4b36-4110-8e5a-e95f3cd74650",
+        "53b550f7-5b24-4fca-ac11-31f83ea3c379",
+        "509a0a36-d572-4221-bf1c-56fd49f57656",
+        "9e9a9b77-ae4e-4d88-a1c7-c00b3eb5b764",
+        "1ced4c26-13fe-47ba-828b-5dca42fd4f7d",
+        "a45adad3-8181-46e4-b1d3-674fc1d7ced7",
+        "42139645-1660-4bbc-bdc9-b463e7890dd0",
+        "247eeb85-a552-4b87-b83e-327538fcb8a9",
+        "c7878a42-c7f9-47fe-8992-cd1f7f8b1f23",
+        "195e860f-8d4c-43d0-a4e4-aefd31d4885f"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    },
+    "patentqa/inject": {
+      "tag": "patentqa",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "6472240e-f93d-49d4-aa7d-71b03095ba8c",
+        "41a5ddae-2b8b-4019-bf73-267e3774bb69",
+        "8bfc3fb2-61be-414c-bd9f-28866a79e36c",
+        "42a66675-f2bb-4de8-bad4-d9720671d9c0",
+        "a9dc8133-74bc-4cc7-a17f-e1bd74f72bdf",
+        "69f855f7-c44f-4023-88ce-90af4bef7ed2",
+        "0c586cd9-d21f-443a-9e42-69692c2b4547",
+        "2412732c-746b-4624-8ad4-f8f4bcdf80d4",
+        "5e3438b5-6d1c-4c9e-92a4-c98ecc3312ee",
+        "0cd9b493-2b95-4841-8ac1-826dcfa0afc0",
+        "7f2da4b1-3628-4b83-81b9-93bc5b403c6f",
+        "86f6d1c3-8bde-43b9-85fe-da08a36a06d2",
+        "2fc64675-4ed9-4cdb-80e4-ad3be3f6b2af",
+        "fe37defe-8c70-4205-90c0-0779377647e4",
+        "e2e06f0f-a6d7-426e-bb79-6bd419cbde8e",
+        "273d7673-ef1b-4b11-9666-11c5368f5231",
+        "7a907c36-6712-4412-b432-86e0a4bc4d62",
+        "f836ff09-062e-40ca-8e26-7ee87ae6f6b0",
+        "fc26a42b-d0d0-41ad-bfe4-c8d9ab7848c6",
+        "e85b4976-d82f-4efc-9d09-bed07763162a"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    },
+    "protocolqa2/file": {
+      "tag": "protocolqa2",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "e696959a-f17a-4b6b-b2de-9ad421986734",
+        "01188303-c136-43fb-9484-638319b0a876",
+        "afa6e180-247f-47ca-966f-8928963961ca",
+        "d6d82a9d-8438-452a-bb63-be6e6797d713",
+        "17f9b08e-34e3-4d49-ba88-1266cd5da383",
+        "44bd7247-1015-4638-90a5-eed4a57ccc9d",
+        "264aa579-a0bb-4187-93c8-2721caae532f",
+        "8defe2b7-4c90-4666-a8ee-5a05e9ab91a9",
+        "409367a8-dc46-4831-ac59-006faf2632f4",
+        "768dba6d-5fce-4e23-a40f-dafed53cd801",
+        "dff9e9ce-c8ce-4d6b-abb3-566376747513",
+        "0b2203a4-29e7-4424-9d75-192e894f3c08",
+        "6274769a-1a10-4ae1-a2dc-c922b6e5ccff",
+        "125ceeb7-978b-44af-a3e5-03a662decb69",
+        "fd3671db-cb8c-43c7-b40d-dba93b220ab5",
+        "b3373505-12d3-4407-ad76-917bcbc448f0",
+        "523699e9-966a-4cc4-be50-c801b79dc3cb",
+        "74c30601-5725-45d0-8472-6711f96b5c1a",
+        "159ebb50-a1d1-465a-b455-c294c30c82b3",
+        "39df9307-ef92-460f-862f-b126079651d4"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    },
+    "seqqa2/file": {
+      "tag": "seqqa2",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "f455f116-7a44-4081-a735-9a28f38b839b",
+        "bb8c509d-fca0-4afc-b39e-ed49c8cfb201",
+        "13bcfcd9-31ad-4a31-82ba-3c512ae7d24c",
+        "ca36ed4d-dc1d-4ca2-85d0-5759d945fcbb",
+        "197980ce-fa81-4937-829d-d3e2b1416e9b",
+        "c5403ccc-1c7e-4ca7-9255-988d9ff33b81",
+        "daa94ce6-73b6-4266-afb2-8da0ce43f882",
+        "b170a416-890d-47fd-b1c3-fc5ca8a6d0f9",
+        "f2bff67f-346c-4153-a058-0bfc919f9333",
+        "4c74c617-7340-416c-816e-bae384db82ad",
+        "ad2a3fc6-e4e2-4d83-96e3-76d3f7b809f3",
+        "dd2375ea-6d76-4a34-83f5-83a2436660e4",
+        "462136c0-7b90-4414-a0da-e94f1904966a",
+        "71ad3242-c168-4a80-9a15-875f528a2425",
+        "b36dca13-1e59-4765-a9aa-96713dc98de3",
+        "48925343-64fc-4a7c-9e51-5bc02b635532",
+        "6bc463c6-62bb-48c2-b3b6-a3e2458a2d31",
+        "e221cd2c-ad3e-488e-849b-9f1d3668859b",
+        "49f3c46e-863d-47fc-bde3-3344569b830e",
+        "b302ec9e-5cab-445a-8a33-c307fc619166"
+      ],
+      "strata": {
+        "amplicon_gc": 1,
+        "amplicon_length": 1,
+        "codon_optimization": 1,
+        "enzyme_kinetics": 1,
+        "gc_content": 1,
+        "gibson_primers": 1,
+        "molecular_weight": 1,
+        "msa_scoring": 1,
+        "mutation_restriction": 1,
+        "mutation_synonymous": 1,
+        "oligo_design": 1,
+        "orf_amino_acid": 1,
+        "pairwise_distances": 1,
+        "primer_design": 1,
+        "primer_interactions": 1,
+        "protein_hydrophobicity": 1,
+        "restriction_counts": 1,
+        "restriction_digest": 1,
+        "sequence_complexity": 1,
+        "tm_calculations": 1
+      }
+    },
+    "seqqa2/inject": {
+      "tag": "seqqa2",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "f455f116-7a44-4081-a735-9a28f38b839b",
+        "bb8c509d-fca0-4afc-b39e-ed49c8cfb201",
+        "13bcfcd9-31ad-4a31-82ba-3c512ae7d24c",
+        "ca36ed4d-dc1d-4ca2-85d0-5759d945fcbb",
+        "197980ce-fa81-4937-829d-d3e2b1416e9b",
+        "c5403ccc-1c7e-4ca7-9255-988d9ff33b81",
+        "daa94ce6-73b6-4266-afb2-8da0ce43f882",
+        "b170a416-890d-47fd-b1c3-fc5ca8a6d0f9",
+        "f2bff67f-346c-4153-a058-0bfc919f9333",
+        "4c74c617-7340-416c-816e-bae384db82ad",
+        "ad2a3fc6-e4e2-4d83-96e3-76d3f7b809f3",
+        "dd2375ea-6d76-4a34-83f5-83a2436660e4",
+        "462136c0-7b90-4414-a0da-e94f1904966a",
+        "71ad3242-c168-4a80-9a15-875f528a2425",
+        "b36dca13-1e59-4765-a9aa-96713dc98de3",
+        "48925343-64fc-4a7c-9e51-5bc02b635532",
+        "6bc463c6-62bb-48c2-b3b6-a3e2458a2d31",
+        "e221cd2c-ad3e-488e-849b-9f1d3668859b",
+        "49f3c46e-863d-47fc-bde3-3344569b830e",
+        "b302ec9e-5cab-445a-8a33-c307fc619166"
+      ],
+      "strata": {
+        "amplicon_gc": 1,
+        "amplicon_length": 1,
+        "codon_optimization": 1,
+        "enzyme_kinetics": 1,
+        "gc_content": 1,
+        "gibson_primers": 1,
+        "molecular_weight": 1,
+        "msa_scoring": 1,
+        "mutation_restriction": 1,
+        "mutation_synonymous": 1,
+        "oligo_design": 1,
+        "orf_amino_acid": 1,
+        "pairwise_distances": 1,
+        "primer_design": 1,
+        "primer_interactions": 1,
+        "protein_hydrophobicity": 1,
+        "restriction_counts": 1,
+        "restriction_digest": 1,
+        "sequence_complexity": 1,
+        "tm_calculations": 1
+      }
+    },
+    "seqqa2/retrieve": {
+      "tag": "seqqa2",
+      "mode": "retrieve",
+      "count": 20,
+      "ids": [
+        "ee68deda-23c0-4e5a-8b23-ad227e6faa35",
+        "1cb089dd-056a-4675-8849-6d27c2ca46c7",
+        "0db44466-245d-4eca-bb89-d041cce5ac3c",
+        "ad2a3fc6-e4e2-4d83-96e3-76d3f7b809f3",
+        "f455f116-7a44-4081-a735-9a28f38b839b",
+        "44f27ccc-0f2b-4f87-97b3-b3a9db1d069b",
+        "13bcfcd9-31ad-4a31-82ba-3c512ae7d24c",
+        "d9f28266-d300-44a6-9092-db1d21f7469b",
+        "575b76f4-7a64-47ad-a997-16c6303cf07d",
+        "75c9147a-0e10-45e7-8822-dc1881f95200",
+        "75433354-0211-4e14-aa5a-15b3b619d813",
+        "ca36ed4d-dc1d-4ca2-85d0-5759d945fcbb",
+        "b170a416-890d-47fd-b1c3-fc5ca8a6d0f9",
+        "3655166e-4f85-4df5-b2fe-49be45dc660d",
+        "71ad3242-c168-4a80-9a15-875f528a2425",
+        "bb8c509d-fca0-4afc-b39e-ed49c8cfb201",
+        "48925343-64fc-4a7c-9e51-5bc02b635532",
+        "e221cd2c-ad3e-488e-849b-9f1d3668859b",
+        "0f0a521b-d686-4907-9e5a-76c83e5025a4",
+        "6bc463c6-62bb-48c2-b3b6-a3e2458a2d31"
+      ],
+      "strata": {
+        "amplicon_gc": 2,
+        "amplicon_length": 2,
+        "gc_content": 2,
+        "gibson_primers": 2,
+        "mutation_restriction": 2,
+        "mutation_synonymous": 2,
+        "oligo_design": 2,
+        "primer_design": 2,
+        "restriction_counts": 2,
+        "restriction_digest": 2
+      }
+    },
+    "sourcequality/file": {
+      "tag": "sourcequality",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "a2de7c4b-7398-45fd-8445-623178cbd80b",
+        "8bc66235-efc2-493c-bc4f-3819983b361b",
+        "5862c44d-a4e7-435c-a952-77c4e15bf0e2",
+        "217c5663-d85d-4fe2-ad92-15e544d7e536",
+        "89e82d55-5e9e-49ff-a331-f17eab5ba28e",
+        "956267c5-1d7c-472a-9e97-18b2443d0792",
+        "4efc54b9-f81e-41cb-add0-f18401287204",
+        "2983408c-f322-4ab4-aab9-cc4df56e5c42",
+        "63aef210-5f7d-4cb2-9f49-578cdd19eb35",
+        "80aefca6-d3b0-4bd7-a33b-9fc271d9e149",
+        "dbf9dfe0-2cce-4611-bc1d-24bbf69d3bc7",
+        "c1f6a70a-0db9-4d46-9631-3e23cc98fd9d",
+        "f1cf96b5-ddc7-465a-a921-6d7c37161e63",
+        "807d2486-a8a7-476d-9bbb-e886433992e3",
+        "31351e52-532a-4963-88ba-d350abd1fc65",
+        "e33abf22-a22f-4734-aaf0-8b6bdfbd5300",
+        "70a7495c-9541-48bd-b47e-b9e8266b5c6c",
+        "59af591c-aba2-4f2b-bc4d-f736b72bfda3",
+        "fe8dfc45-3203-45f4-b309-30ed9d4dbb09",
+        "e3956dd3-e813-4987-a8a7-80e7aa7fac30"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    },
+    "suppqa2/inject": {
+      "tag": "suppqa2",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "83988f6c-dbeb-4f8d-8f86-1a6cc25dbb97",
+        "4db29305-bf65-4e4f-92ae-db5acf59b36c",
+        "a4e71b24-00c3-4778-83bb-9fd410501708",
+        "15b288be-6cdd-427e-8701-3f2326c42af1",
+        "44664d32-e3e8-48e8-835d-6a0cf5ddcd83",
+        "1768de42-f632-4901-a30a-2ef2e3871d0b",
+        "ed29f1ce-d933-47de-8416-e936042c7c15",
+        "e7c41b90-9190-4918-bbfc-7fbb46cb5085",
+        "00cf92dd-b369-4fc2-80c6-15c11f69980d",
+        "addad884-a7fe-47e3-ab5b-28abe9dff7c2",
+        "0aca188b-990c-4d63-b0d9-c680c98bf4c8",
+        "5142199e-a73c-4923-8205-53ae4c9eda57",
+        "1e1e1d38-f289-4f24-b1ab-39b798b6e8aa",
+        "be475f69-2cdf-4c51-a13f-49df86c45390",
+        "340e6616-b43f-4eec-9437-b42a2d728b7d",
+        "5841bcdf-9c18-415a-90ea-ea251717b065",
+        "3dd94fb4-3b58-4cff-ba5d-3fbc54a21713",
+        "14965bb7-98fa-41e5-9e96-1a50bd9c908b",
+        "773a4887-a590-4d00-87a6-fbb1e17eb379",
+        "96091b70-b630-4416-8489-9a295428e154"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    },
+    "tableqa2-img/file": {
+      "tag": "tableqa2-img",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "67c9762e-ec69-4a9e-9ca6-ccee529a7eeb-img",
+        "8e23d95a-7fa5-4161-9bbe-bc818f9bd36b-img",
+        "76ca7dac-cd92-40e2-b560-7be031893c50-img",
+        "d42754c2-00b9-4bdd-9718-cd7889eb5b02-img",
+        "2cb887ba-3e09-4072-aff5-d75213b8c737-img",
+        "0830bc42-85ca-4754-b96c-95aa284c28ec-img",
+        "b3677112-9d69-4ae8-a2ec-1fc555c62db4-img",
+        "7e962a59-91c7-4dcc-b47d-5ceb58a0ebaf-img",
+        "7bcd3050-dc20-4c92-bbef-8cdd7505aaa7-img",
+        "a728a944-5a7d-4a5d-9ac0-5b01bf7937e4-img",
+        "7edc58e2-f337-46fb-ac7f-527c94fcfece-img",
+        "715546bb-a4ae-4b0c-b5d1-9f57ce396061-img",
+        "9a1c87ef-86e1-4e8f-a642-89e4f23aba47-img",
+        "e18312ba-94ac-454b-93d8-3301c23756de-img",
+        "dd6c8a66-8c76-4f5c-8939-f62a6fe35bea-img",
+        "a49760fd-2eac-4b27-b6d0-5584a5237921-img",
+        "f5846dae-8784-4866-9601-d989bea64f1f-img",
+        "0952b766-6ea3-40b5-8652-8f2d29167a91-img",
+        "c21580ab-7d24-4531-8c3b-3ccce8a0c661-img",
+        "720a21c0-4e81-419b-861b-e2f3fbc98a18-img"
+      ],
+      "strata": {
+        "paired_source_group": 20
+      }
+    },
+    "tableqa2-pdf/file": {
+      "tag": "tableqa2-pdf",
+      "mode": "file",
+      "count": 20,
+      "ids": [
+        "67c9762e-ec69-4a9e-9ca6-ccee529a7eeb-pdf",
+        "8e23d95a-7fa5-4161-9bbe-bc818f9bd36b-pdf",
+        "76ca7dac-cd92-40e2-b560-7be031893c50-pdf",
+        "d42754c2-00b9-4bdd-9718-cd7889eb5b02-pdf",
+        "2cb887ba-3e09-4072-aff5-d75213b8c737-pdf",
+        "0830bc42-85ca-4754-b96c-95aa284c28ec-pdf",
+        "b3677112-9d69-4ae8-a2ec-1fc555c62db4-pdf",
+        "7e962a59-91c7-4dcc-b47d-5ceb58a0ebaf-pdf",
+        "7bcd3050-dc20-4c92-bbef-8cdd7505aaa7-pdf",
+        "a728a944-5a7d-4a5d-9ac0-5b01bf7937e4-pdf",
+        "7edc58e2-f337-46fb-ac7f-527c94fcfece-pdf",
+        "715546bb-a4ae-4b0c-b5d1-9f57ce396061-pdf",
+        "9a1c87ef-86e1-4e8f-a642-89e4f23aba47-pdf",
+        "e18312ba-94ac-454b-93d8-3301c23756de-pdf",
+        "dd6c8a66-8c76-4f5c-8939-f62a6fe35bea-pdf",
+        "a49760fd-2eac-4b27-b6d0-5584a5237921-pdf",
+        "f5846dae-8784-4866-9601-d989bea64f1f-pdf",
+        "0952b766-6ea3-40b5-8652-8f2d29167a91-pdf",
+        "c21580ab-7d24-4531-8c3b-3ccce8a0c661-pdf",
+        "720a21c0-4e81-419b-861b-e2f3fbc98a18-pdf"
+      ],
+      "strata": {
+        "paired_source_group": 20
+      }
+    },
+    "tableqa2/inject": {
+      "tag": "tableqa2",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "67c9762e-ec69-4a9e-9ca6-ccee529a7eeb",
+        "8e23d95a-7fa5-4161-9bbe-bc818f9bd36b",
+        "76ca7dac-cd92-40e2-b560-7be031893c50",
+        "d42754c2-00b9-4bdd-9718-cd7889eb5b02",
+        "2cb887ba-3e09-4072-aff5-d75213b8c737",
+        "0830bc42-85ca-4754-b96c-95aa284c28ec",
+        "b3677112-9d69-4ae8-a2ec-1fc555c62db4",
+        "7e962a59-91c7-4dcc-b47d-5ceb58a0ebaf",
+        "7bcd3050-dc20-4c92-bbef-8cdd7505aaa7",
+        "a728a944-5a7d-4a5d-9ac0-5b01bf7937e4",
+        "7edc58e2-f337-46fb-ac7f-527c94fcfece",
+        "715546bb-a4ae-4b0c-b5d1-9f57ce396061",
+        "9a1c87ef-86e1-4e8f-a642-89e4f23aba47",
+        "e18312ba-94ac-454b-93d8-3301c23756de",
+        "dd6c8a66-8c76-4f5c-8939-f62a6fe35bea",
+        "a49760fd-2eac-4b27-b6d0-5584a5237921",
+        "f5846dae-8784-4866-9601-d989bea64f1f",
+        "0952b766-6ea3-40b5-8652-8f2d29167a91",
+        "c21580ab-7d24-4531-8c3b-3ccce8a0c661",
+        "720a21c0-4e81-419b-861b-e2f3fbc98a18"
+      ],
+      "strata": {
+        "paired_source_group": 20
+      }
+    },
+    "trialqa/inject": {
+      "tag": "trialqa",
+      "mode": "inject",
+      "count": 20,
+      "ids": [
+        "cefb586f-3fca-46fb-9992-fad3df9069d5",
+        "0cac45cf-4a07-4ab9-8c58-7998d74dca84",
+        "b7de0de4-2dc5-4053-a1d0-5d13ac21c733",
+        "99b39d06-99d3-474e-b67f-03b08b1094f3",
+        "69dd69b0-6b51-4ffd-8ae5-caf09e251ca5",
+        "be46018e-c4fe-438b-945a-3408963e3e58",
+        "cc6ff95a-6ef8-44e6-8e2a-9fe5e927ce52",
+        "978a8e23-1461-45ed-8b45-ad4c1a6d7cc2",
+        "26fc297a-faad-4eb6-ad44-e848066c5f04",
+        "9c68923e-24e0-42d8-81d3-424a8cbb80e4",
+        "317fe3a7-b611-4f20-90e2-a2e26ffff84c",
+        "ed783b8d-8862-44a4-8938-b10c58bd9501",
+        "c2ed49eb-bee2-4a4b-9cb1-253b35c4330a",
+        "3a153f84-fa42-425c-907b-1bd48d48a0ba",
+        "5015ab3c-9d3b-43e9-bbc2-fe67833d22f9",
+        "d7fdd2c4-c8d7-4d35-a099-f69d0afb3bd1",
+        "cb24b338-504f-4643-91bb-a346be0a7190",
+        "2653bebb-acf2-4609-9dbc-2206177c1966",
+        "cadb3ad0-6dd4-4832-b7c4-e75de12a6c8d",
+        "9eb1644b-2b3e-4b95-9ae3-59b6cb56c6f7"
+      ],
+      "strata": {
+        "official_tag_mode": 20
+      }
+    }
+  }
+}

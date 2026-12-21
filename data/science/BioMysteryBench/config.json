@@ -1,0 +1,36 @@
+{
+  "name": "BioMysteryBench",
+  "dataset_repo": "Anthropic/BioMysteryBench-full",
+  "gated": true,
+  "data_root": "${BMB_DATA_ROOT:-${AREX_DATA_ROOT}/BioMysteryBench}",
+  "csv_file": "biomysterybench_full90.csv",
+  "archives_dir": "data_full",
+  "task_count": 90,
+  "splits": {
+    "easy": 73,
+    "hard": 17
+  },
+  "protocol": {
+    "max_passes": 1,
+    "max_steps": 120,
+    "max_completion_tokens": 32768,
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "presence_penalty": 0.25
+  },
+  "tools": [
+    "web_search",
+    "browse_url",
+    "python_execute",
+    "read_skill"
+  ],
+  "scorer": {
+    "type": "biomystery_binary_rubric_judge",
+    "metrics": [
+      "easy_accuracy",
+      "hard_accuracy",
+      "accuracy_full_lb_pct"
+    ],
+    "uncompleted_score": 0
+  }
+}

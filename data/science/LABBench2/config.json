@@ -1,0 +1,40 @@
+{
+  "name": "LABBench2",
+  "dataset_repo": "EdisonScientific/labbench2",
+  "attachments_bucket": "gs://labbench2-data-public",
+  "cache_dir": "${LABBENCH2_CACHE_DIR:-~/.cache/labbench2}",
+  "panels": {
+    "dev31": "evaluation/labbench2/manifests/dev31.json",
+    "test362": "evaluation/labbench2/manifests/test362.json",
+    "full2540": "evaluation/labbench2/manifests/full2540.json"
+  },
+  "task_count": 2540,
+  "unique_questions": 1912,
+  "combo_count": 19,
+  "protocol": {
+    "max_turns": 60,
+    "max_web_searches": 35,
+    "max_tokens": 32768,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.3,
+    "pdf_dpi": 150,
+    "max_zoom_images": 16
+  },
+  "tools": [
+    "web_search",
+    "browse_url",
+    "Read",
+    "python_execute"
+  ],
+  "scorer": {
+    "type": "labbench2_hybrid_evaluator",
+    "programmatic_splits": [
+      "cloning/*",
+      "seqqa2/*"
+    ],
+    "llm_judge_splits": "remaining 13 literature, patent, database, figure, and table tag/mode combinations",
+    "uncompleted_score": 0.0
+  }
+}

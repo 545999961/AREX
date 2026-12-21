@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Unified checkout entry point for all AREX-2 evaluation tracks.
+"""Unified checkout entry point for all AREX evaluation tracks.
 
 Research datasets can be selected directly::
 
     python3 evaluate.py BrowseComp --n 10
 
-Other operations use the explicit subcommand form::
+Scientific, algorithmic, and MLE tracks use explicit subcommands::
 
     python3 evaluate.py list
     python3 evaluate.py doctor
     python3 evaluate.py download BrowseComp
+    python3 evaluate.py labbench2 --panel full2540
+    python3 evaluate.py biomystery all
     python3 evaluate.py algorithmic 1 path/to/solution.cpp --backend docker
     python3 evaluate.py mle leaf-classification
 
@@ -33,6 +35,9 @@ _COMMANDS = frozenset({
     "research",
     "eval",
     "evaluate",
+    "labbench2",
+    "biomystery",
+    "biomysterybench",
     "algorithmic",
     "mle",
 })

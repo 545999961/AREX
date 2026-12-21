@@ -4,19 +4,97 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arex-evaluation-suite"
-version = "0.1.0"
-description = "AREX evaluation suite for research, algorithmic, and MLE benchmarks"
+version = "0.3.0"
+description = "AREX evaluation suite for scientific research, deep research, algorithmic programming, and MLE benchmarks"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.urls]
-Homepage = "https://vectorspacelab.github.io/AREX-2/"
-Repository = "https://github.com/545999961/ax2"
+Homepage = "https://arex-research.com"
+Repository = "https://github.com/545999961/AREX"
 
 [project.optional-dependencies]
 research = ["openai", "httpx", "requests", "pandas", "pyarrow", "huggingface_hub", "pillow", "pypdf", "rich", "transformers"]
+biomystery = ["openai>=1.40.0", "requests>=2.31.0", "tqdm>=4.66.0"]
+labbench2 = [
+  "biopython>=1.83",
+  "datasets>=2.19.0",
+  "filelock>=3.14.0",
+  "google-cloud-storage>=2.16.0",
+  "httpx>=0.27.0",
+  "numpy>=1.26.0",
+  "openai>=1.40.0",
+  "openpyxl>=3.1.2",
+  "pandas>=2.2.0",
+  "Pillow>=10.3.0",
+  "primer3-py>=2.0.3",
+  "pyahocorasick>=2.1.0",
+  "pydantic>=2.7.0",
+  "pydantic-ai-slim[anthropic,google,openai]>=1.41.0",
+  "pydantic-evals>=1.36.0",
+  "PyMuPDF>=1.24.0",
+  "rapidfuzz>=3.9.0",
+  "requests>=2.31.0",
+  "scipy>=1.13.0",
+  "seaborn>=0.13.2",
+  "tenacity>=8.3.0",
+]
+science = [
+  "openai>=1.40.0",
+  "requests>=2.31.0",
+  "tqdm>=4.66.0",
+  "biopython>=1.83",
+  "datasets>=2.19.0",
+  "filelock>=3.14.0",
+  "google-cloud-storage>=2.16.0",
+  "httpx>=0.27.0",
+  "numpy>=1.26.0",
+  "openpyxl>=3.1.2",
+  "pandas>=2.2.0",
+  "Pillow>=10.3.0",
+  "primer3-py>=2.0.3",
+  "pyahocorasick>=2.1.0",
+  "pydantic>=2.7.0",
+  "pydantic-ai-slim[anthropic,google,openai]>=1.41.0",
+  "pydantic-evals>=1.36.0",
+  "PyMuPDF>=1.24.0",
+  "rapidfuzz>=3.9.0",
+  "scipy>=1.13.0",
+  "seaborn>=0.13.2",
+  "tenacity>=8.3.0",
+]
 frontier = ["pyyaml", "requests", "openai", "anthropic", "datasets", "tqdm"]
-all = ["openai", "httpx", "requests", "pandas", "pyarrow", "huggingface_hub", "pillow", "pypdf", "rich", "transformers", "pyyaml", "anthropic", "datasets", "tqdm"]
+all = [
+  "openai>=1.40.0",
+  "httpx>=0.27.0",
+  "requests>=2.31.0",
+  "pandas>=2.2.0",
+  "pyarrow",
+  "huggingface_hub",
+  "Pillow>=10.3.0",
+  "pypdf",
+  "rich",
+  "transformers",
+  "pyyaml",
+  "anthropic",
+  "datasets>=2.19.0",
+  "tqdm>=4.66.0",
+  "biopython>=1.83",
+  "filelock>=3.14.0",
+  "google-cloud-storage>=2.16.0",
+  "numpy>=1.26.0",
+  "openpyxl>=3.1.2",
+  "primer3-py>=2.0.3",
+  "pyahocorasick>=2.1.0",
+  "pydantic>=2.7.0",
+  "pydantic-ai-slim[anthropic,google,openai]>=1.41.0",
+  "pydantic-evals>=1.36.0",
+  "PyMuPDF>=1.24.0",
+  "rapidfuzz>=3.9.0",
+  "scipy>=1.13.0",
+  "seaborn>=0.13.2",
+  "tenacity>=8.3.0",
+]
 
 [project.scripts]
 arex = "arex_eval.cli:main"

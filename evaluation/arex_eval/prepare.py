@@ -17,13 +17,23 @@ def convert_rows(kind: str, rows: list[dict]) -> list[dict]:
         # HLE in this repository evaluates the text-only subset.
         return [
             {k: v for k, v in row.items() if k not in ("image_preview", "rationale_image")}
-            for row in rows if not row.get("image")
+            for row in rows
+            if not row.get("image")
         ]
     if kind == "gaia":
-        return [dict(task_id=row["task_id"], task_question=row["Question"],
-                     ground_truth=row["Final answer"], Level=row.get("Level"),
-                     metadata=row.get("Annotator Metadata", {}), file_name="", file_path="")
-                for row in rows if not row.get("file_name") and not row.get("file_path")]
+        return [
+            dict(
+                task_id=row["task_id"],
+                task_question=row["Question"],
+                ground_truth=row["Final answer"],
+                Level=row.get("Level"),
+                metadata=row.get("Annotator Metadata", {}),
+                file_name="",
+                file_path="",
+            )
+            for row in rows
+            if not row.get("file_name") and not row.get("file_path")
+        ]
     raise ValueError(f"No converter for {kind}")
 
 
@@ -54,13 +64,18 @@ def prepare_one(name: str, root: Path, *, revision: str = "main", force: bool = 
                 raise ValueError(f"Accept access conditions at {spec['source']} and set HF_TOKEN, then retry")
             try:
                 source = hf_hub_download(
-                    repo_id=spec["hf_repo"], filename=spec["hf_file"], repo_type="dataset",
-                    revision=revision, token=os.environ["HF_TOKEN"],
+                    repo_id=spec["hf_repo"],
+                    filename=spec["hf_file"],
+                    repo_type="dataset",
+                    revision=revision,
+                    token=os.environ["HF_TOKEN"],
                     cache_dir=str(root / ".cache/huggingface"),
                 )
             except Exception as exc:
                 # Avoid logging a token, signed download URL, or request headers.
-                raise ValueError(f"{name} download failed ({type(exc).__name__}); check HF_TOKEN and access at {spec['source']}") from None
+                raise ValueError(
+                    f"{name} download failed ({type(exc).__name__}); check HF_TOKEN and access at {spec['source']}"
+                ) from None
             rows = convert_rows(spec["kind"], pq.read_table(source).to_pylist())
             count = len(rows)
             if spec["kind"] == "gaia" and count != 103:
@@ -71,8 +86,13 @@ def prepare_one(name: str, root: Path, *, revision: str = "main", force: bool = 
         if count == 0:
             raise ValueError(f"{name} contains no tasks")
         stage.replace(target)
-        metadata = {"dataset": name, "source": spec["source"], "rows": count,
-                    "sha256": sha256(target), "hf_revision": revision if "hf_repo" in spec else None}
+        metadata = {
+            "dataset": name,
+            "source": spec["source"],
+            "rows": count,
+            "sha256": sha256(target),
+            "hf_revision": revision if "hf_repo" in spec else None,
+        }
         target.with_suffix(target.suffix + ".source.json").write_text(json.dumps(metadata, indent=2) + "\n")
         print(f"READY {name}: {count} tasks -> {target}")
         return target
@@ -92,16 +112,49 @@ def run(ns) -> int:
             path = Path(existing.get(name, "")) if existing.get(name) else None
             ready = path is not None and path_is_ready(path)
             print(f"{'READY' if ready else 'MISSING':7} {name:32} {path or '(no path in config)'}")
+        bmb_dir = Path(os.environ.get("BMB_DATA_ROOT") or (root / "BioMysteryBench")).expanduser()
+        if not bmb_dir.exists() and (ROOT / "evaluation/biomystery/data").exists():
+            bmb_dir = ROOT / "evaluation/biomystery/data"
+        bmb_ready = (bmb_dir / "biomysterybench_full90.csv").is_file()
+        print(f"{'READY' if bmb_ready else 'MISSING':7} {'BioMysteryBench':32} {bmb_dir} (download biomystery)")
+        lb2_cache = Path(os.environ.get("LABBENCH2_CACHE_DIR", Path.home() / ".cache" / "labbench2")).expanduser()
+        lb2_ready = lb2_cache.is_dir() and any(lb2_cache.iterdir())
+        print(f"{'READY' if lb2_ready else 'ON-DEMAND':9} {'LABBench2':30} {lb2_cache} (download labbench2)")
         print(f"Frontier-CS: {ROOT / 'data/algorithmic/problems'} (download algorithmic)")
         return 0
+
+    extra_sources = {
+        "algorithmic": "Frontier-CS public archive",
+        "labbench2": "https://huggingface.co/datasets/EdisonScientific/labbench2 + gs://labbench2-data-public",
+        "biomystery": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full (gated; requires HF_TOKEN)",
+    }
     failed = []
     for name in dict.fromkeys(names):
         if ns.dry_run:
-            print(f"Would prepare {name}: {CATALOG[name]['source'] if name in CATALOG else 'Frontier-CS public archive'}")
+            src = CATALOG[name]["source"] if name in CATALOG else extra_sources[name]
+            print(f"Would prepare {name}: {src}")
             continue
         try:
             if name == "algorithmic":
                 subprocess.run([sys.executable, str(ROOT / "scripts/download_algorithmic.py")], cwd=ROOT, check=True)
+            elif name == "labbench2":
+                panel = getattr(ns, "panel", "full2540") or "full2540"
+                cmd = [sys.executable, str(ROOT / "evaluation/labbench2/prefetch_dataset.py"), "--panel", panel]
+                if os.environ.get("LABBENCH2_CACHE_DIR"):
+                    cmd += ["--cache-dir", os.environ["LABBENCH2_CACHE_DIR"]]
+                subprocess.run(cmd, cwd=ROOT / "evaluation/labbench2", check=True)
+            elif name == "biomystery":
+                bmb_target = Path(os.environ.get("BMB_DATA_ROOT") or (root / "BioMysteryBench")).expanduser().resolve()
+                cmd = [
+                    sys.executable,
+                    str(ROOT / "evaluation/biomystery/download_dataset.py"),
+                    "--output-dir",
+                    str(bmb_target),
+                    "--revision",
+                    ns.revision,
+                    "--verify-zip",
+                ]
+                subprocess.run(cmd, cwd=ROOT / "evaluation/biomystery", check=True)
             else:
                 prepare_one(name, root, revision=ns.revision, force=ns.force)
         except (OSError, ValueError, subprocess.CalledProcessError) as exc:

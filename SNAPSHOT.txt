@@ -1,9 +1,8 @@
-AREX evaluation-suite source snapshots assembled 2026-09-28 from the two archives supplied in
-`inference/code/`:
+AREX evaluation-suite source snapshots:
 
-- Frontier-CS evaluation snapshot -> `evaluation/frontier/source/`, `evaluation/vendor/harbor/`, `evaluation/frontier/judge/`, and `scripts/algorithmic/`.
-- mle-lite-pi-harness-main.zip -> `evaluation/mle/`.
-- Existing research evaluator -> `evaluation/research/` (datasets and generated results excluded).
+- [2026-07 / 2026-09] Deep research evaluator (`BrowseComp`, `DeepSearch-QA`, `GAIA`, `HLE`) -> `evaluation/research/` and `data/research/`.
+- [2026-09-28] Frontier-CS evaluation snapshot -> `evaluation/frontier/source/`, `evaluation/vendor/harbor/`, `evaluation/frontier/judge/`, and `scripts/algorithmic/`.
+- [2026-09-28] MLE-bench Lite harness (`mle-lite-pi-harness`) -> `evaluation/mle/` and `scripts/mle/`.
+- [2026-12-21] Scientific research evaluators (`LABBench2` and `BioMysteryBench`, introduced in AREX-3) -> `evaluation/labbench2/`, `evaluation/biomystery/`, `data/science/`, and `scripts/science/`.
 
-`data/algorithmic/problems/`, research datasets, model outputs, and credentials are
-runtime inputs and are intentionally not part of this Git tree.
+Benchmark datasets (`data/files/`, `data/algorithmic/problems/`, `evaluation/biomystery/data/`, `~/.cache/labbench2/`), bioinformatics Conda environments, model outputs, and credentials are runtime inputs and are intentionally excluded from Git.

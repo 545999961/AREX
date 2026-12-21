@@ -1,29 +1,33 @@
 # Evaluation internals
 
-The public entrypoint is the root-level `evaluate.py`. It resolves a dataset,
-checks the prepared input, and dispatches to the matching evaluator. The
-directories below separate checkout glue, benchmark implementations, and
-third-party snapshots.
+The public entrypoint is the root-level `evaluate.py`. It resolves a dataset or
+evaluation track, checks the prepared input, and dispatches to the matching
+evaluator. The directories below separate checkout glue, benchmark
+implementations, and third-party snapshots.
 
 ```text
 evaluation/
-├── arex_eval/            root CLI, dataset catalog, profiles, and dispatch
-├── research/             unified research evaluator and HLE adapter
+├── arex_eval/            root CLI, dataset catalog, profiles, and track backends
+├── labbench2/            LABBench2 multimodal & biological research evaluator (2,540 tasks)
+├── biomystery/           BioMysteryBench end-to-end bioinformatics evaluator (90 tasks)
+├── research/             unified deep-research evaluator and HLE adapter
 ├── frontier/
-│   ├── source/            Frontier-CS Python evaluator
-│   ├── judge/             local Docker/SkyPilot judge service
-│   └── profiles/          Harbor/Pi experiment profiles
+│   ├── source/           Frontier-CS Python evaluator
+│   ├── judge/            local Docker/SkyPilot judge service
+│   └── profiles/         Harbor/Pi experiment profiles
 ├── mle/                  MLE-bench Lite agent, harness, and host grader
 └── vendor/harbor/        pinned Harbor source used by Frontier experiments
 ```
 
-Dataset contracts stay in `data/`: prompts, loaders, judge selection, and
+Dataset contracts stay in `data/`: prompts, manifests, judge selection, and
 input preparation notes are kept next to each dataset. User-facing launchers
-stay in `scripts/`, while `evaluation/` contains the implementation they call.
+stay in `scripts/`, while `evaluation/` contains the implementations they call.
 
 The normal commands are deliberately short:
 
 ```bash
+python3 evaluate.py labbench2 --panel full2540
+python3 evaluate.py biomystery all
 python3 evaluate.py BrowseComp --n 10
 python3 evaluate.py algorithmic 1 path/to/solution.cpp --backend docker
 python3 evaluate.py mle leaf-classification

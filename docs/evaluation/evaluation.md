@@ -1,19 +1,49 @@
 # Evaluation and scoring
 
-Select a dataset at the repository boundary and let the wrapper choose its
-bundled evaluator:
+Select a track or dataset at the repository root and let `evaluate.py` dispatch
+to the bundled evaluator:
 
 ```bash
 python3 evaluate.py list
+python3 evaluate.py doctor
+python3 evaluate.py labbench2 --panel dev31 --dry-run
+python3 evaluate.py biomystery all --dry-run
 python3 evaluate.py BrowseComp --n 1 --dry-run
-python3 evaluate.py BrowseComp --n 10 --save-path runs/browsecomp-10
 ```
 
-`--start-index I --n N` evaluates rows in `[I, I+N)`. The wrapper uses one
-result directory per selected dataset. It checks prepared paths before starting
-a real run; dry-run only prints the constructed subprocess command.
+## Scientific research benchmarks (AREX-3)
 
-## Research datasets
+### LABBench2 (2,540 tasks across 19 `tag/mode` splits)
+
+1. Install dependencies and optionally prefetch the Hugging Face dataset and public GCS attachments:
+   ```bash
+   pip install -e '.[labbench2]'
+   python3 evaluate.py download labbench2
+   python3 evaluate.py labbench2 check-tools
+   ```
+2. Run a smoke test on `dev31` (31 tasks) or the full `full2540` evaluation (2,540 tasks):
+   ```bash
+   python3 evaluate.py labbench2 --panel dev31 --parallel 8 --save-path runs/labbench2/dev31
+   python3 evaluate.py labbench2 --panel full2540 --parallel 16 --save-path runs/labbench2/full2540
+   ```
+3. Scoring uses the official `HybridEvaluator`: deterministic sequence and PCR/cloning validators for `cloning/*` and `seqqa2/*` (6 combinations), and an external LLM judge for the remaining 13 literature, patent, database, figure, and table combinations. Check `RESULT_VALIDATION.json`, `summary.json`, and `summary.md`; uncompleted cases count as `0` in `accuracy_lower_bound`.
+
+### BioMysteryBench (90 tasks: 73 Easy + 17 Hard)
+
+1. Install controller dependencies, build the isolated bioinformatics `agent` Conda environment (`samtools`, `bcftools`, `bedtools`, `bwa`, `bowtie2`, `blast`, `biopython`, `pysam`, `R 4.3`/Bioconductor) + `SciAgent-Skills`, and download the gated dataset after accepting terms at [`Anthropic/BioMysteryBench-full`](https://huggingface.co/datasets/Anthropic/BioMysteryBench-full):
+   ```bash
+   pip install -e '.[biomystery]'
+   bash evaluation/biomystery/setup_agent_env.sh
+   HF_TOKEN=... python3 evaluate.py download biomystery
+   python3 evaluate.py biomystery check-tools
+   ```
+2. Run the single-pass 90-task evaluation (`max_passes=1`, `max_steps=120`) with live and final rubric judging:
+   ```bash
+   python3 evaluate.py biomystery all --num-workers 12 --save-path runs/biomystery
+   ```
+3. Inspect `judge_all.json` and `SUMMARY_ALL.md` under `<save-path>/<model>-<hash>/` for `Easy` (73), `Hard` (17), and `Full90` (`accuracy_full_lb_pct`, denominator 90) accuracy.
+
+## Deep research datasets
 
 Every case writes a `result.json`. Read `status`, `official_scorer`,
 `judge_raw`, and error fields before aggregating `score_result.score`.
@@ -23,18 +53,15 @@ counted as model failures.
 | Dataset | Input and scorer |
 | --- | --- |
 | BrowseComp | Encrypted CSV; BrowseComp official judge |
-| DeepSearch-QA | CSV; official Gemini-autorater style scorer |
+| DeepSearch-QA | CSV; official Gemini-autorater style scorer (`F1` reported in papers) |
 | HLE | Text-only HLE JSONL; HLE judge, with `metrics.full_credit` |
 | GAIA-2023-validation-text-103 | Text-only GAIA JSONL; WebAgent-style text judge |
 
-The four datasets with a repository download recipe are prepared with:
+Prepare and evaluate:
 
 ```bash
-python3 evaluate.py download BrowseComp
-python3 evaluate.py download DeepSearch-QA
-python3 evaluate.py download HLE                 # requires HF_TOKEN and access
-python3 evaluate.py download GAIA-2023-validation-text-103  # requires HF_TOKEN
-python3 evaluate.py download --list
+python3 evaluate.py download BrowseComp DeepSearch-QA HLE GAIA-2023-validation-text-103
+python3 evaluate.py BrowseComp --n 10 --save-path runs/browsecomp-10
 ```
 
 ## Frontier-CS algorithmic
@@ -42,13 +69,13 @@ python3 evaluate.py download --list
 Download the public problem archive and evaluate a C++17 solution:
 
 ```bash
-python3 scripts/download_data.py --dataset algorithmic
+python3 evaluate.py download algorithmic
 python3 evaluate.py algorithmic 1 path/to/solution.cpp --backend docker
 ```
 
 The checker reports case scores such as `scoreRatio` and
 `scoreRatioUnbounded`. Keep the complete checker and Docker log with the
-result. A solution passes only when all required cases pass.
+result.
 
 ## MLE-bench Lite
 
@@ -62,14 +89,13 @@ MLE_BENCH=$HOME/mle-bench \
 ```
 
 Use `score`, `valid_submission`, and medal/threshold fields from
-`grade.log` as the final metric. Container `/validate` output is diagnostic.
+`grade.log` as the final metric.
 
 ## Reproducibility
 
-Record the Git commit, model, base URL, task range, and evaluator mode, plus the
-data checksum beside each result root. Research runs write `run_metadata.json`
-under each dataset result root and include the same record in every case JSON.
-The record includes the explicit `git_commit`, `model`, `endpoint`,
-`task_range`, `evaluator_mode`, and `data_checksum` fields. Never record API key
-values. Upstream commits and licenses are listed in `SNAPSHOT.txt` and
-`THIRD_PARTY_NOTICES.md`.
+Record the Git commit, model, base URL, task range/panel, evaluator mode, and
+data checksum beside each result root. Deep-research runs write
+`run_metadata.json`, LABBench2 writes `DELIVERY_PLAN.json` and
+`RESULT_VALIDATION.json`, and BioMysteryBench writes `protocol.json` and split
+manifests. Never record API key values. Upstream commits and licenses are
+listed in `SNAPSHOT.txt` and `THIRD_PARTY_NOTICES.md`.
