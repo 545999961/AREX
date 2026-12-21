@@ -12,8 +12,6 @@
   - `python_execute` 在预构建的生信 `agent` Conda 环境（Python 3.11 + R 4.3/Bioconductor + `samtools`/`bcftools`/`bwa`/`blast` 等 CLI 工具）中执行有状态代码，具备 OOM 自动重启保护与密钥隔离
   - `read_skill` 支持按需检索 `SciAgent-Skills` 生信工具使用配方
 
----
-
 ## 1. 目录结构
 
 ```text
@@ -34,8 +32,6 @@ biomystery/
     ├── answers.py             # 结构化与文本兜底答案解析
     └── shared_pool.py         # 跨 split 共享并发槽位锁
 ```
-
----
 
 ## 2. 环境安装与配置
 
@@ -62,8 +58,6 @@ bash setup_agent_env.sh
 - `./env_agent`（可通过环境变量 `BMB_AGENT_ENV_PREFIX` 指定已有路径）
 - `./skills`（可通过环境变量 `SCIAGENT_SKILLS_DIR` 指定已有路径）
 
----
-
 ## 3. 数据集下载与放置
 
 BioMysteryBench 官方全集位于 Hugging Face 受控评测仓库 [`Anthropic/BioMysteryBench-full`](https://huggingface.co/datasets/Anthropic/BioMysteryBench-full)（共 90 题：73 道 `human_solvable=yes` 即 Easy，17 道 `human_solvable=no` 即 Hard）。
@@ -89,8 +83,6 @@ data/
 
 > 若数据集存放在其他位置，只需设置 `export BMB_DATA_ROOT=/path/to/data`（或分别设置 `BMB_DATASET_CSV` 与 `BMB_ARCHIVES_DIR`）。
 
----
-
 ## 4. 服务与 API 密钥配置
 
 运行评测前请准备以下环境变量（也可写入上级目录或本目录的 `.env` 文件中，详见 `../.env.example`）：
@@ -108,8 +100,6 @@ data/
 
 > **本地推理服务启动参考（以 SGLang 为例）**：
 > 若评测支持原生思考与工具调用的开源模型，建议开启对应的 `--reasoning-parser` 与 `--tool-call-parser`（例如 `--context-length 262144`）。
-
----
 
 ## 5. 如何运行测试
 
@@ -170,8 +160,6 @@ NUM_WORKERS=12 OUTPUT_ROOT=./results bash run_eval.sh all
     --skills_dir ./skills \
     --smoke_test
   ```
-
----
 
 ## 6. 输出文件与评测指标说明
 

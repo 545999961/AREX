@@ -14,8 +14,6 @@ This directory contains the standalone, model-agnostic multimodal and tool-augme
   - `cloning/*` and `seqqa2/*` (6 splits): Deterministic programmatic validators (including a Go-compiled high-throughput PCR amplification and Gibson / GoldenGate / restriction-assembly simulator, plus Primer3 / Biopython sequence validators) requiring no external LLM judge.
   - Remaining 13 literature, patent, clinical-trial, database, and multimodal figure/table splits: Structured semantic / exact-match / recall grading via an independently configured `JUDGE_MODEL` / `JUDGE_BASE_URL` / `JUDGE_API_KEY`.
 
----
-
 ## 1. Directory layout
 
 ```text
@@ -41,8 +39,6 @@ labbench2/
         └── summarize_matrix.py# Matrix summary generator (summary.json & summary.md)
 ```
 
----
-
 ## 2. Installation and system dependencies
 
 ### 2.1 Python dependencies (Python 3.11+ recommended)
@@ -61,8 +57,6 @@ pip install -r evaluation/labbench2/requirements.txt
    - Install via `apt install bubblewrap` on Ubuntu/Debian.
    - `LABBENCH_TOOL_SANDBOX_BACKEND=auto` probes `bwrap` automatically and falls back cleanly to network-blocked, secret-stripped `subprocess` execution inside unprivileged containers.
 
----
-
 ## 3. Dataset and attachment prefetching
 
 LABBench2 tasks live on Hugging Face at [`EdisonScientific/labbench2`](https://huggingface.co/datasets/EdisonScientific/labbench2), while task attachments (PDFs, figures, sequence files) and validator reference files are hosted in the public Google Cloud Storage bucket `gs://labbench2-data-public` (no GCP credentials required).
@@ -78,8 +72,6 @@ python3 evaluate.py download labbench2 --panel dev31 # prefetch dev31 only
 python3 evaluation/labbench2/prefetch_dataset.py --panel full2540 --workers 8
 ```
 
----
-
 ## 4. Service and API credentials
 
 | Variable | Description |
@@ -94,8 +86,6 @@ python3 evaluation/labbench2/prefetch_dataset.py --panel full2540 --workers 8
 | `JUDGE_API_KEY` | **Required for LLM-judged splits**. Never exposed to `python_execute` |
 
 > **Multimodal serving note**: Serve open-weight models in multimodal mode with tool-call parsing enabled and a context window of at least `131072` tokens so `figqa2-*`, `tableqa2-*`, and zoomed image crops can be returned during tool turns.
-
----
 
 ## 5. Running evaluations
 
@@ -133,8 +123,6 @@ Useful options:
   ```bash
   python3 evaluate.py labbench2 rescore --save-path runs/labbench2/full2540
   ```
-
----
 
 ## 6. Outputs and metrics
 

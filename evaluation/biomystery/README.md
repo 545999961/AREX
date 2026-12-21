@@ -12,8 +12,6 @@ This directory contains the standalone, model-agnostic single-run evaluation sui
   - `python_execute`: Stateful execution inside an isolated bioinformatics `agent` Conda environment (Python 3.11 + R 4.3/Bioconductor + `samtools`/`bcftools`/`bedtools`/`bwa`/`bowtie2`/`blast`/`seqtk`/`biopython`/`pysam`), with automatic OOM recovery and API-key stripping
   - `read_skill`: On-demand retrieval of bioinformatics tool recipes from [`SciAgent-Skills`](https://github.com/jaechang-hits/SciAgent-Skills)
 
----
-
 ## 1. Directory layout
 
 ```text
@@ -35,8 +33,6 @@ biomystery/
     ├── answers.py             # Structured & fallback final-answer extraction
     └── shared_pool.py         # Cross-split shared concurrency slot lock
 ```
-
----
 
 ## 2. Environment setup
 
@@ -60,8 +56,6 @@ bash evaluation/biomystery/setup_agent_env.sh
 By default this populates:
 - `evaluation/biomystery/env_agent` (override via `BMB_AGENT_ENV_PREFIX`)
 - `evaluation/biomystery/skills` (override via `SCIAGENT_SKILLS_DIR`)
-
----
 
 ## 3. Dataset preparation
 
@@ -91,8 +85,6 @@ Expected data layout under `${BMB_DATA_ROOT}`:
     └── ... (90 non-empty .zip archives)
 ```
 
----
-
 ## 4. Service and API credentials
 
 You can configure either the repository-wide `AREX_*` variables (from `scripts/configs/model.env.example`) when calling `python3 evaluate.py biomystery`, or the suite's direct environment variables:
@@ -107,8 +99,6 @@ You can configure either the repository-wide `AREX_*` variables (from `scripts/c
 | `AREX_JUDGE_MODEL` / `JUDGE_MODEL` | Rubric judge model name (default `gpt-4.1`) |
 | `AREX_JUDGE_BASE_URL` / `JUDGE_BASE_URL` | Judge OpenAI-compatible endpoint URL (default `https://api.openai.com/v1`) |
 | `JUDGE_API_KEY` | **Required for scoring**. Stripped automatically before spawning `python_execute` |
-
----
 
 ## 5. Running evaluations
 
@@ -142,8 +132,6 @@ NUM_WORKERS=12 SAVE_PATH=runs/biomystery bash scripts/science/biomystery.sh all
 Common sub-modes:
 - Inference only (skip judge): `python3 evaluate.py biomystery infer`
 - Re-run judge on finished trajectories: `python3 evaluate.py biomystery judge --save-path runs/biomystery`
-
----
 
 ## 6. Outputs and metrics
 

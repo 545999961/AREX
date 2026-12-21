@@ -14,8 +14,6 @@
   - `cloning/*` 与 `seqqa2/*`（共 6 个组合）：调用确定性生信程序化验证器（含 Go 编译的高通量 PCR 扩增与 Gibson / GoldenGate / 酶切组装模拟器、Primer3 / Biopython 序列属性校验），无需外部 LLM Judge。
   - 其余 13 个文献、专利、临床试验、数据库与多模态图表组合：使用独立配置的 `JUDGE_MODEL` / `JUDGE_BASE_URL` / `JUDGE_API_KEY` 进行结构化语义 / 精确匹配 / 召回率判分。
 
----
-
 ## 1. 目录结构
 
 ```text
@@ -40,8 +38,6 @@ labbench2/
         └── summarize_matrix.py# 汇总生成 summary.json 与 summary.md
 ```
 
----
-
 ## 2. 环境安装与依赖配置
 
 ### 2.1 Python 依赖（推荐 Python 3.11+）
@@ -60,8 +56,6 @@ pip install -r requirements.txt
    - Ubuntu / Debian 可执行 `sudo apt install bubblewrap`。
    - 默认 `LABBENCH_TOOL_SANDBOX_BACKEND=auto` 会自动探测 `bwrap` 是否可用；若宿主机未安装 `bwrap` 或在受限 Docker 容器内无法创建 user namespace，会自动回退至断网与环境变量脱敏的 `subprocess` 模式。
 
----
-
 ## 3. 数据集下载与附件缓存
 
 LABBench2 官方题库托管于 Hugging Face 公开仓库 [`EdisonScientific/labbench2`](https://huggingface.co/datasets/EdisonScientific/labbench2)，题目附件（PDF、图表图像、序列文件）与 `cloning`/`seqqa2` 参考验证文件托管于公开 Google Cloud Storage 桶 `gs://labbench2-data-public`（无需 GCP 账号认证）。
@@ -75,8 +69,6 @@ python3 prefetch_dataset.py --panel full2540 --workers 8
 # 若仅需先跑 dev31 快速测试，可只预热 dev31 所需附件
 python3 prefetch_dataset.py --panel dev31 --workers 8
 ```
-
----
 
 ## 4. 服务与 API 密钥配置
 
@@ -94,8 +86,6 @@ python3 prefetch_dataset.py --panel dev31 --workers 8
 | `JUDGE_API_KEY` | **判分必填**。LLM Judge 接口密钥（不会暴露给 `python_execute` 子进程） |
 
 > **多模态模型服务提示**：LABBench2 包含 `figqa2-img/file`、`figqa2-pdf/file`、`tableqa2-img/file`、`tableqa2-pdf/file` 等视觉图表题，并支持工具调用期间动态回传局部放大图像。若评测开源多模态模型（如通过 SGLang / vLLM 部署），请以多模态模式启动推理服务并开启对应的 `--tool-call-parser`（推荐上下文窗口 `>= 131072`）。
-
----
 
 ## 5. 如何运行测试
 
@@ -156,8 +146,6 @@ PANEL=full2540 PARALLEL=16 OUTPUT_DIR=./results/full2540 bash run_eval.sh
   ```bash
   OUTPUT_DIR=./results/full2540 bash run_eval.sh rescore
   ```
-
----
 
 ## 6. 输出文件与指标说明
 
